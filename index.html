@@ -415,6 +415,31 @@ details.adv summary{cursor:pointer;color:var(--muted);font-size:13px}
 .chip .ck2{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0}
 .chip.on .ck2{background:linear-gradient(135deg,var(--p2),var(--p3));border-color:transparent;color:#fff}
 .chip.pk:not(.on){opacity:.75}
+.ginfo{margin-top:4px;padding:13px 15px;border-radius:14px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.28);font-size:13.5px;line-height:1.5;color:#d7ecff}
+.ginfo b{color:#fff}
+.pnames{display:block;margin-top:5px;color:#ffb4d9!important;font-size:12px!important}
+.plist2{display:grid;gap:8px}
+.pcard{display:block;text-align:left;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.1);transition:.15s;width:100%}
+.pcard:hover{border-color:rgba(255,255,255,.25)}
+.pcard.on{border-color:var(--p2);background:rgba(219,39,119,.12);box-shadow:0 0 0 3px rgba(219,39,119,.12)}
+.pcard b{display:block;font-size:15px;margin:6px 0 3px}
+.pcard small{display:block;color:var(--muted);font-size:12.8px;line-height:1.4}
+.ptag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.3px}
+.ptag.oficial{background:rgba(255,181,71,.18);color:var(--gold2)}
+.ptag.popular{background:rgba(56,189,248,.16);color:#a5e3ff}
+.ptag.rapido{background:rgba(34,197,94,.16);color:#b9f5cf}
+.ptag.custom{background:rgba(236,72,153,.18);color:#ffb4d9}
+.upv{display:flex;align-items:baseline;gap:10px;margin:14px 0}
+.upv input{width:150px;font-size:40px;font-weight:700;text-align:center;padding:8px;border-radius:14px;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.15);outline:none}
+.upv input:focus{border-color:var(--p2)}
+.upv span{color:var(--muted);font-size:16px}
+.upbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.upb{padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:700;font-size:16px}
+.upb:hover{background:rgba(255,255,255,.14)}
+.upb.w{grid-column:span 2;background:rgba(219,39,119,.14);border-color:rgba(219,39,119,.4)}
+.upb small{display:block;font-size:10.5px;font-weight:500;color:var(--muted)}
+.upb.z{font-size:13px;color:var(--muted)}
+.ptsb{color:var(--gold2)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:200;width:100%;height:100%}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14153a;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;z-index:120;font-size:14px;animation:rise .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media(max-width:600px){
@@ -563,21 +588,84 @@ const SVGI={
 };
 const GAMES={
   futebol:{name:'Futebol',ic:'⚽',c:['#22c55e','#15803d'],who:'Times',one:'time',unit:['gol','gols'],won:'marcados',ab:['GP','GC','SG'],modes:['rr','ko'],
-    rules:{useScore:true,scoreMode:'free',frames:0,allowDraw:true,pw:3,pd:1,pl:0}},
+    rules:{useScore:true,scoreMode:'free',frames:0,allowDraw:true,pw:3,pd:1,pl:0},
+    info:'No futebol oficial, os campeonatos de pontos corridos (como o Brasileirão) dão <b>3 pontos por vitória e 1 por empate</b>, e o desempate é por vitórias, saldo de gols, gols marcados e confronto direto. Nas copas (mata-mata), se empatar, a vaga é decidida nos pênaltis.',
+    presets:{
+      rr:[{id:'cbf',tag:'oficial',name:'Brasileirão (CBF)',d:'Vitória 3, empate 1, derrota 0. Desempate: vitórias → saldo de gols → gols marcados → confronto direto.',r:{useScore:true,scoreMode:'free',frames:0,allowDraw:true,pw:3,pd:1,pl:0,tb:['V','SP','PP','CD','D']}},
+          {id:'cbf2',tag:'oficial',name:'Turno e returno (ida e volta)',d:'Igual ao Brasileirão, mas cada time enfrenta o outro duas vezes.',r:{useScore:true,scoreMode:'free',frames:0,allowDraw:true,pw:3,pd:1,pl:0,dbl:true,tb:['V','SP','PP','CD','D']}},
+          {id:'pelada',tag:'rapido',name:'Pelada sem placar',d:'Só marca quem ganhou ou se empatou. Vitória 3, empate 1.',r:{useScore:false,allowDraw:true,pw:3,pd:1,pl:0,tb:['V','CD','D']}}],
+      ko:[{id:'copa',tag:'oficial',name:'Jogo único + pênaltis',d:'Como nas copas: um jogo só. Se empatar, vai para os pênaltis e você marca quem passou.',r:{useScore:true,scoreMode:'free',frames:0}},
+          {id:'sp',tag:'rapido',name:'Sem placar',d:'Só marca quem passou de fase.',r:{useScore:false}}]}},
   volei:{name:'Vôlei',ic:'🏐',c:['#fbbf24','#c2410c'],who:'Times',one:'time',unit:['set','sets'],won:'vencidos',ab:['SV','SC','SS'],modes:['rr','ko'],
-    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0}},
+    rules:{useScore:true,scoreMode:'bestof',frames:5,allowDraw:false,pw:3,pd:0,pl:0},
+    info:'Pela regra oficial (FIVB/CBV), o jogo é <b>melhor de 5 sets</b> (sets de 25 pontos e 5º set de 15). Na tabela, vitória por 3×0 ou 3×1 vale 3 pontos e 3×2 vale 2 ao vencedor e 1 ao perdedor. Torneios amadores e regionais costumam jogar <b>melhor de 3</b>, com a mesma ideia: 2×0 = 3 pontos, 2×1 = 2 e 1.',
+    presets:{
+      rr:[{id:'fivb',tag:'oficial',name:'Oficial FIVB/CBV — melhor de 5 sets',d:'Vence quem ganhar 3 sets. 3×0 ou 3×1 = 3 pontos; 3×2 = 2 pontos para quem ganhou e 1 para quem perdeu.',r:{useScore:true,scoreMode:'bestof',frames:5,allowDraw:false,ptsMode:'sets',pw:3,pw2:2,pl2:1,pl:0,pd:0,tb:['V','SA','PP','CD']}},
+          {id:'am3',tag:'popular',name:'Amador — melhor de 3 sets',d:'Vence quem ganhar 2 sets (3º set de 15). 2×0 = 3 pontos; 2×1 = 2 para quem ganhou e 1 para quem perdeu.',r:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,ptsMode:'sets',pw:3,pw2:2,pl2:1,pl:0,pd:0,tb:['V','SA','PP','CD']}},
+          {id:'set1',tag:'rapido',name:'Set único',d:'Um set só por jogo. Vitória 3, derrota 0.',r:{useScore:false,allowDraw:false,pw:3,pd:0,pl:0,tb:['V','CD']}}],
+      ko:[{id:'fivb',tag:'oficial',name:'Melhor de 5 sets (oficial)',d:'Vence quem ganhar 3 sets — como nas semifinais e finais oficiais.',r:{useScore:true,scoreMode:'bestof',frames:5}},
+          {id:'am3',tag:'popular',name:'Melhor de 3 sets',d:'Vence quem ganhar 2 sets. O mais comum em torneios amadores.',r:{useScore:true,scoreMode:'bestof',frames:3}},
+          {id:'set1',tag:'rapido',name:'Set único',d:'Um set só e passa quem ganhar.',r:{useScore:false}}]}},
   futevolei:{name:'Futevôlei',ic:'🏖️',c:['#22d3ee','#0e7490'],who:'Duplas',one:'dupla',unit:['set','sets'],won:'vencidos',ab:['SV','SC','SS'],modes:['rr','ko'],
-    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0}},
+    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0},
+    info:'Pelo regulamento da Federação Internacional de Futevôlei (FIFv/CBFv), a fase de grupos é jogada em <b>set único de 18 pontos</b> (com 2 de vantagem). Semifinais e final são <b>melhor de 3 sets</b>: dois de 18 pontos e, se empatar 1×1, um terceiro de 15.',
+    presets:{
+      rr:[{id:'s18',tag:'oficial',name:'Set único de 18 pontos (fase de grupos)',d:'Cada jogo é um set de 18 pontos. Anote os pontos do set: o saldo de pontos ajuda no desempate.',r:{useScore:true,scoreMode:'free',frames:0,allowDraw:false,pw:3,pd:0,pl:0,unit:['ponto','pontos'],ab:['PF','PS','SP'],won:'feitos',tb:['V','SP','PP','CD']}},
+          {id:'md3',tag:'oficial',name:'Melhor de 3 sets',d:'Dois sets de 18 e, se empatar, terceiro set de 15. Anote os sets.',r:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0,tb:['V','SA','PP','CD']}},
+          {id:'sp',tag:'rapido',name:'Sem placar',d:'Só marca quem ganhou. Vitória 3, derrota 0.',r:{useScore:false,allowDraw:false,pw:3,pd:0,pl:0,tb:['V','CD']}}],
+      ko:[{id:'md3',tag:'oficial',name:'Melhor de 3 sets (como semifinal e final)',d:'Dois sets de 18 e, se empatar, terceiro de 15.',r:{useScore:true,scoreMode:'bestof',frames:3}},
+          {id:'s18',tag:'oficial',name:'Set único de 18 pontos',d:'Um set só; anote os pontos.',r:{useScore:true,scoreMode:'free',frames:0,unit:['ponto','pontos'],ab:['PF','PS','SP'],won:'feitos'}},
+          {id:'sp',tag:'rapido',name:'Sem placar',d:'Só marca quem passou.',r:{useScore:false}}]}},
   truco:{name:'Truco',ic:'',c:['#a855f7','#6b21a8'],who:'Duplas',one:'dupla',unit:['queda','quedas'],won:'ganhas',ab:['QV','QC','SQ'],modes:['rr','ko','wins'],
-    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0,goal:0}},
-  uno:{name:'Uno',ic:'',c:['#ef4444','#b91c1c'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['wins','rr','ko'],
-    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:false,pw:3,pd:0,pl:0,goal:0}},
+    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0,goal:0},
+    info:'No truco, cada <b>queda vai até 12 tentos</b>. Em campeonatos, o mais comum é a partida ser <b>melhor de 3 quedas</b>: ganha a dupla que vencer 2. Torneios rápidos às vezes jogam uma queda só.',
+    presets:{
+      rr:[{id:'md3',tag:'oficial',name:'Melhor de 3 quedas',d:'Cada queda vai até 12 tentos; vence quem ganhar 2 quedas. Vitória 3, derrota 0.',r:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0,tb:['V','SP','PP','CD']}},
+          {id:'q1',tag:'rapido',name:'Queda única de 12 tentos',d:'Um jogo só até 12 tentos. Anote os tentos de cada dupla.',r:{useScore:true,scoreMode:'free',frames:0,allowDraw:false,pw:3,pd:0,pl:0,unit:['tento','tentos'],ab:['TF','TS','ST'],won:'feitos',tb:['V','SP','PP','CD']}}],
+      ko:[{id:'md3',tag:'oficial',name:'Melhor de 3 quedas',d:'Passa a dupla que ganhar 2 quedas.',r:{useScore:true,scoreMode:'bestof',frames:3}},
+          {id:'q1',tag:'rapido',name:'Queda única',d:'Uma queda de 12 tentos e passa quem ganhar.',r:{useScore:false}}],
+      wins:[{id:'quedas',tag:'popular',name:'Quem ganhar mais quedas',d:'As duplas vão jogando e você marca quem ganhou cada queda. Quem tiver mais vitórias é o campeão.',r:{unoPts:false,goal:0}},
+            {id:'meta',tag:'rapido',name:'Primeira a 5 quedas',d:'Termina sozinho quando uma dupla chega a 5 vitórias.',r:{unoPts:false,goal:5}}]}},
+  uno:{name:'Uno',ic:'',c:['#ef4444','#b91c1c'],who:'Jogadores',one:'jogador',unit:['rodada','rodadas'],won:'ganhas',ab:['RG','RP','SR'],modes:['wins','rr','ko'],
+    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:false,pw:3,pd:0,pl:0,goal:0},
+    info:'Pela <b>regra oficial da Mattel</b>, quem fica sem cartas primeiro ganha a rodada e soma os pontos das cartas que sobraram na mão dos outros: números valem o próprio número, +2, inverter e pular valem 20, coringa e +4 valem 50. <b>Vence quem chegar primeiro a 500 pontos.</b> Muita gente joga só contando quem bateu mais vezes.',
+    presets:{
+      wins:[{id:'oficial',tag:'oficial',name:'Regra oficial — pontos até 500',d:'Quem bate ganha os pontos das cartas que sobraram com os outros. O primeiro a chegar a 500 pontos é o campeão.',r:{unoPts:true,goal:500}},
+            {id:'vit',tag:'popular',name:'Vitórias e derrotas',d:'Quem bate ganha uma vitória; quem jogou e não bateu leva uma derrota. Mais vitórias = campeão.',r:{unoPts:false,goal:0}},
+            {id:'meta10',tag:'rapido',name:'Primeiro a 10 vitórias',d:'Igual ao anterior, mas termina sozinho quando alguém chega a 10 vitórias.',r:{unoPts:false,goal:10}}],
+      rr:[{id:'md3',tag:'popular',name:'Duelos melhor de 3 rodadas',d:'Cada confronto é 1 contra 1, em melhor de 3 rodadas. Vitória 3, derrota 0.',r:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0,tb:['V','SP','CD']}},
+          {id:'r1',tag:'rapido',name:'Rodada única',d:'Um duelo de uma rodada só. Vitória 3, derrota 0.',r:{useScore:false,allowDraw:false,pw:3,pd:0,pl:0,tb:['V','CD']}}],
+      ko:[{id:'md3',tag:'popular',name:'Duelos melhor de 3 rodadas',d:'Passa quem ganhar 2 rodadas.',r:{useScore:true,scoreMode:'bestof',frames:3}},
+          {id:'r1',tag:'rapido',name:'Rodada única',d:'Passa quem bater primeiro.',r:{useScore:false}}]}},
   xadrez:{name:'Xadrez',ic:'♟️',c:['#94a3b8','#334155'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['rr','ko'],
-    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:true,pw:1,pd:0.5,pl:0}},
+    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:true,pw:1,pd:0.5,pl:0},
+    info:'Pela regra da FIDE (Federação Internacional de Xadrez), <b>vitória vale 1 ponto, empate ½ e derrota 0</b>. Em torneios de todos contra todos, os desempates mais usados são confronto direto, número de vitórias e <b>Sonneborn-Berger</b> (soma dos pontos dos adversários que você venceu, mais metade dos pontos de quem empatou com você). No mata-mata da Copa do Mundo FIDE, cada confronto tem 2 partidas, uma com cada cor.',
+    presets:{
+      rr:[{id:'fide',tag:'oficial',name:'FIDE — 1 · ½ · 0',d:'Vitória 1, empate ½, derrota 0. Desempate: confronto direto → vitórias → Sonneborn-Berger.',r:{useScore:false,allowDraw:true,pw:1,pd:0.5,pl:0,tb:['CD','V','SB']}},
+          {id:'fide2',tag:'oficial',name:'Duplo turno (brancas e pretas)',d:'Cada jogador enfrenta o outro duas vezes, uma com cada cor. Pontos FIDE.',r:{useScore:false,allowDraw:true,pw:1,pd:0.5,pl:0,dbl:true,tb:['CD','V','SB']}},
+          {id:'clube',tag:'popular',name:'Pontos de futebol (3 · 1 · 0)',d:'Vitória 3, empate 1, derrota 0 — usado em torneios de clube e escola.',r:{useScore:false,allowDraw:true,pw:3,pd:1,pl:0,tb:['V','CD','SB']}}],
+      ko:[{id:'mini',tag:'oficial',name:'Mini-match de 2 partidas (Copa do Mundo FIDE)',d:'Duas partidas, uma com cada cor. Anote quantas cada um venceu; se empatar, desempate rápido e você marca quem passou.',r:{useScore:true,scoreMode:'free',frames:0}},
+          {id:'unica',tag:'popular',name:'Partida única',d:'Uma partida; se empatar, jogam uma rápida e você marca quem passou.',r:{useScore:false}}]}},
   dama:{name:'Dama',ic:'',c:['#f43f5e','#881337'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['rr','ko'],
-    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:true,pw:3,pd:1,pl:0}},
+    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:true,pw:1,pd:0.5,pl:0},
+    info:'Nas regras oficiais da Confederação Brasileira de Damas (CBD) e da Federação Mundial (FMJD), <b>vitória vale 1 ponto, empate ½ e derrota 0</b>, igual ao xadrez.',
+    presets:{
+      rr:[{id:'cbd',tag:'oficial',name:'Oficial CBD/FMJD — 1 · ½ · 0',d:'Vitória 1, empate ½, derrota 0. Desempate: vitórias → confronto direto → Sonneborn-Berger.',r:{useScore:false,allowDraw:true,pw:1,pd:0.5,pl:0,tb:['V','CD','SB']}},
+          {id:'clube',tag:'popular',name:'Pontos de futebol (3 · 1 · 0)',d:'Vitória 3, empate 1, derrota 0.',r:{useScore:false,allowDraw:true,pw:3,pd:1,pl:0,tb:['V','CD','SB']}},
+          {id:'md2',tag:'popular',name:'Duas partidas por confronto',d:'Cada confronto tem 2 partidas (uma com cada cor). Anote quantas cada um venceu; 1×1 é empate.',r:{useScore:true,scoreMode:'total',frames:2,allowDraw:true,pw:1,pd:0.5,pl:0,tb:['V','SP','CD']}}],
+      ko:[{id:'unica',tag:'oficial',name:'Partida única',d:'Uma partida; se empatar, jogam outra e você marca quem passou.',r:{useScore:false}},
+          {id:'md3',tag:'popular',name:'Melhor de 3 partidas',d:'Passa quem ganhar 2 partidas.',r:{useScore:true,scoreMode:'bestof',frames:3}}]}},
   sinuca:{name:'Sinuca',ic:'🎱',c:['#10b981','#065f46'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['rr','ko'],
-    rules:{useScore:true,scoreMode:'total',frames:6,allowDraw:true,pw:3,pd:1,pl:0}}
+    rules:{useScore:true,scoreMode:'total',frames:6,allowDraw:true,pw:3,pd:1,pl:0},
+    info:'Na sinuca, cada jogo é um conjunto de partidas (fichas), e a quantidade é definida pela organização do campeonato. Em torneios municipais é comum <b>melhor de 3 fichas</b>, com cada ficha vencida valendo 1 ponto na tabela. Nas fases finais de campeonatos profissionais, o mata-mata costuma ser <b>melhor de 7</b>.',
+    presets:{
+      rr:[{id:'fichas',tag:'oficial',name:'Melhor de 3 fichas (cada ficha = 1 ponto)',d:'Vence quem ganhar 2 fichas; na tabela cada ficha vencida vale 1 ponto (2×1 dá 2 pontos para um e 1 para o outro).',r:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,ptsMode:'frames',unit:['ficha','fichas'],ab:['FG','FP','SF'],won:'ganhas',tb:['V','SP','CD']}},
+          {id:'casa6',tag:'popular',name:'6 partidas por jogo',d:'Quem ganhar mais partidas vence; 3×3 é empate. Vitória 3, empate 1, derrota 0.',r:{useScore:true,scoreMode:'total',frames:6,allowDraw:true,pw:3,pd:1,pl:0,tb:['V','SP','PP','CD','D']}},
+          {id:'md5',tag:'popular',name:'Melhor de 5 partidas',d:'Vence quem ganhar 3 partidas. Vitória 3, derrota 0.',r:{useScore:true,scoreMode:'bestof',frames:5,allowDraw:false,pw:3,pd:0,pl:0,tb:['V','SP','PP','CD']}}],
+      ko:[{id:'md7',tag:'oficial',name:'Melhor de 7 (fases finais profissionais)',d:'Passa quem ganhar 4 partidas.',r:{useScore:true,scoreMode:'bestof',frames:7}},
+          {id:'md5',tag:'popular',name:'Melhor de 5',d:'Passa quem ganhar 3 partidas.',r:{useScore:true,scoreMode:'bestof',frames:5}},
+          {id:'md3',tag:'popular',name:'Melhor de 3 fichas',d:'Passa quem ganhar 2 fichas.',r:{useScore:true,scoreMode:'bestof',frames:3,unit:['ficha','fichas'],ab:['FG','FP','SF'],won:'ganhas'}},
+          {id:'p1',tag:'rapido',name:'Partida única',d:'Uma partida só.',r:{useScore:false}}]}}
 };
 const MODES={
   rr:{name:'Pontos corridos',ic:'🔁',d:'Todos jogam contra todos. Vitória, empate e derrota valem pontos e a tabela mostra quem lidera.'},
@@ -586,7 +674,7 @@ const MODES={
 };
 const GK=o=>(o&&o.game&&GAMES[o.game])?o.game:'sinuca';
 const GM=o=>GAMES[GK(o)];
-const uPl=o=>GM(o).unit[1];
+const uOf=o=>(o&&o.unit)||GM(o).unit;const uPl=o=>uOf(o)[1];const uSg=o=>uOf(o)[0];const abOf=o=>(o&&o.ab)||GM(o).ab;const wonOf=o=>(o&&o.won)||GM(o).won||'ganhas';
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const fmtN=n=>String(Math.round((+n||0)*100)/100).replace('.',',');
 function gIcon(g,s=44){
@@ -601,49 +689,75 @@ function avatar(name,n,s=26){
 }
 
 /* ============ modo vitórias e derrotas ============ */
-function cmpW(a,b){return b.V-a.V||a.D-b.D}
+function cmpW(t,a,b){return t&&t.unoPts?(b.Pts-a.Pts||b.V-a.V||a.D-b.D):(b.V-a.V||a.D-b.D)}
 function standingsW(t){
-  const st={};t.playerIds.forEach(id=>st[id]={id,V:0,D:0,J:0});
-  (t.games||[]).forEach(g=>(g.players||t.playerIds).forEach(id=>{const s=st[id];if(!s)return;s.J++;if(g.w===id)s.V++;else s.D++}));
-  return Object.values(st).map(s=>(s.AP=s.J?Math.round(s.V/s.J*100):0,s)).sort((a,b)=>cmpW(a,b)||tName(t,a.id).localeCompare(tName(t,b.id)));
+  const st={};t.playerIds.forEach(id=>st[id]={id,V:0,D:0,J:0,Pts:0});
+  (t.games||[]).forEach(g=>(g.players||t.playerIds).forEach(id=>{const s=st[id];if(!s)return;s.J++;if(g.w===id){s.V++;s.Pts+=+g.pts||0}else s.D++}));
+  return Object.values(st).map(s=>(s.AP=s.J?Math.round(s.V/s.J*100):0,s)).sort((a,b)=>cmpW(t,a,b)||tName(t,a.id).localeCompare(tName(t,b.id)));
 }
 function winStatus(t){
   const g=t.games||[],gl=+t.goal||0;let ch=null,tie=false,byGoal=false;
-  if(gl){const c={};for(const x of g){if(!isP(x.w))continue;c[x.w]=(c[x.w]||0)+1;if(c[x.w]>=gl){ch=x.w;byGoal=true;break}}}
-  if(!ch&&t.closed){const s=standingsW(t);if(s[1]&&cmpW(s[0],s[1])===0)tie=true;else if(s[0]&&s[0].V>0)ch=s[0].id}
+  if(gl){const c={};for(const x of g){if(!isP(x.w))continue;c[x.w]=(c[x.w]||0)+(t.unoPts?(+x.pts||0):1);if(c[x.w]>=gl){ch=x.w;byGoal=true;break}}}
+  if(!ch&&t.closed){const s=standingsW(t);if(s[1]&&cmpW(t,s[0],s[1])===0)tie=true;else if(s[0]&&(t.unoPts?s[0].Pts:s[0].V)>0)ch=s[0].id}
   return{tot:g.length,done:g.length,ch,tie,byGoal};
 }
 const presentOf=t=>{const p=(t.present||[]).filter(id=>t.playerIds.includes(id));return p.length>=2?p:t.playerIds};
 function renderWins(t){
-  const s=standingsW(t),g=t.games||[],pres=presentOf(t),gl=+t.goal||0,ws=winStatus(t);
-  const vOf=id=>(s.find(x=>x.id===id)||{}).V||0;
-  const btns=pres.map(id=>`<button class="wpick" onclick="addWin('${id}')">${tBall(t,id,46)}<b>${esc(tName(t,id))}</b><small>${vOf(id)} vitória${vOf(id)===1?'':'s'}${gl?` de ${gl}`:''}</small>${gl?`<i class="wbar"><i style="width:${Math.min(100,vOf(id)/gl*100)}%"></i></i>`:''}</button>`).join('');
+  const s=standingsW(t),g=t.games||[],pres=presentOf(t),gl=+t.goal||0,ws=winStatus(t),U=!!t.unoPts;
+  const sOf=id=>s.find(x=>x.id===id)||{V:0,Pts:0};
+  const btns=pres.map(id=>{const x=sOf(id),val=U?x.Pts:x.V;
+    return `<button class="wpick" onclick="${U?`openUnoPts('${id}')`:`addWin('${id}')`}">${tBall(t,id,46)}<b>${esc(tName(t,id))}</b><small>${U?`${val} pts${gl?` de ${gl}`:''}`:`${val} vitória${val===1?'':'s'}${gl?` de ${gl}`:''}`}</small>${gl?`<i class="wbar"><i style="width:${Math.min(100,val/gl*100)}%"></i></i>`:''}</button>`}).join('');
   const chips=t.playerIds.map(id=>`<span class="chip ${pres.includes(id)?'on':''}" onclick="togPres('${id}')">${tBall(t,id,20)}${esc(tName(t,id))}</span>`).join('');
-  const rows=s.map((x,i)=>`<tr class="${i===0&&x.V?'lead':''}"><td><span class="pos">${i+1}</span></td>
-    <td class="n"><div>${tBall(t,x.id,22)}${esc(tName(t,x.id))}</div></td><td class="pts">${x.V}</td><td>${x.D}</td><td>${x.J}</td><td>${x.AP}%</td></tr>`).join('');
+  const cols=U?['Pts','V','D','J']:['V','D','J','%'];
+  const rows=s.map((x,i)=>`<tr class="${i===0&&(U?x.Pts:x.V)?'lead':''}"><td><span class="pos">${i+1}</span></td>
+    <td class="n"><div>${tBall(t,x.id,22)}${esc(tName(t,x.id))}</div></td>${cols.map((k,j)=>`<td class="${j===0?'pts':''}">${k==='%'?x.AP+'%':x[k]}</td>`).join('')}</tr>`).join('');
   const hist=g.slice().reverse().map((x,k)=>{const n=g.length-k,d=new Date(x.at||Date.now());
-    return `<div class="hrow"><span class="hn">#${n}</span>${tBall(t,x.w,26)}<div class="ht"><b>${esc(tName(t,x.w))}</b> venceu<small>${(x.players||t.playerIds).length} jogando · ${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="edit" title="Editar partida" onclick="openWinGame('${x.id}')">✎</button></div>`}).join('');
+    return `<div class="hrow"><span class="hn">#${n}</span>${tBall(t,x.w,26)}<div class="ht"><b>${esc(tName(t,x.w))}</b> ${U?`bateu <b class="ptsb">+${+x.pts||0} pts</b>`:'venceu'}<small>${(x.players||t.playerIds).length} jogando · ${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="edit" title="Editar partida" onclick="openWinGame('${x.id}')">✎</button></div>`}).join('');
+  const chip=U?(gl?`Meta: ${gl} pontos`:'Pontos das cartas'):(gl?`Meta: ${gl} vitórias`:'Sem meta de vitórias');
   return `<div class="toolbar">
-    <span class="rulechip" data-tip="${esc(ruleSummary(t,'wins'))}">📋 ${gl?`Meta: ${gl} vitórias`:'Sem meta de vitórias'}</span>
+    <span class="rulechip" data-tip="${esc((t.presetName?'<b>'+t.presetName+'</b><br>':'')+ruleSummary(t,'wins'))}">📋 ${chip}</span>
     ${ws.byGoal?'':`<button class="btn ghost sm" onclick="toggleClose()">${t.closed?'🔓 Reabrir campeonato':'🏁 Encerrar campeonato'}</button>`}
-    <span class="tip">👆 Toque em quem ganhou a partida · ✎ corrige · ↩ Desfazer apaga a última</span></div>
+    <span class="tip">👆 Toque em quem ${U?'bateu (ficou sem cartas)':'ganhou a partida'} · ✎ corrige · ↩ Desfazer apaga a última</span></div>
   <div class="rrgrid"><div>
-    <div class="card wbox"><h4 class="wh">${gIcon(GK(t),34)} Partida nº ${g.length+1} — quem ganhou?</h4>
+    <div class="card wbox"><h4 class="wh">${gIcon(GK(t),34)} ${U?'Rodada':'Partida'} nº ${g.length+1} — quem ${U?'bateu':'ganhou'}?</h4>
       ${t.closed&&!ws.byGoal?'<p class="sub" style="margin-bottom:10px">🏁 Campeonato encerrado. Reabra para registrar mais partidas.</p>':''}
       <div class="wgrid ${t.closed&&!ws.byGoal?'dis':''}">${btns}</div>
       <details class="adv" ${view.presOpen?'open':''} ontoggle="view.presOpen=this.open"><summary>Quem está jogando agora? (${pres.length} de ${t.playerIds.length})</summary>
-        <div class="pick" style="margin-top:10px">${chips}</div><p class="hint">Quem estiver desmarcado não soma derrota nas próximas partidas.</p></details>
+        <div class="pick" style="margin-top:10px">${chips}</div><p class="hint">Quem estiver desmarcado não soma derrota nas próximas ${U?'rodadas':'partidas'}.</p></details>
     </div>
-    <div class="card" style="margin-top:16px"><h4 class="wh">Histórico de partidas <small class="sub">(${g.length})</small></h4>${hist||'<p class="sub">Nenhuma partida registrada ainda.</p>'}</div>
+    <div class="card" style="margin-top:16px"><h4 class="wh">Histórico <small class="sub">(${g.length})</small></h4>${hist||'<p class="sub">Nenhuma partida registrada ainda.</p>'}</div>
   </div>
   <div class="card sticky"><h4 class="wh">Classificação</h4>
-    <div style="overflow-x:auto"><table class="st"><thead><tr><th>${th('#',t)}</th><th>${GM(t).who==='Duplas'?'Dupla':'Jogador'}</th><th>${th('V',t)}</th><th>${th('D',t)}</th><th>${th('J',t)}</th><th>${th('%',t)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div style="overflow-x:auto"><table class="st"><thead><tr><th>${th('#',t)}</th><th>${GM(t).who==='Duplas'?'Dupla':'Jogador'}</th>${cols.map(k=>`<th>${th(k,t)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
     <p class="hint" style="margin-top:10px">Toque no <i class="info" style="pointer-events:none">i</i> de cada letra para ver o que significa.</p></div></div>`;
 }
-function addWin(id){
+let UP=null;
+function openUnoPts(id){
   const t=cur();if(t.closed&&!winStatus(t).byGoal){toast('Campeonato encerrado — toque em Reabrir');return}
-  snap();t.games=t.games||[];t.games.push({id:uid(),w:id,players:[...new Set([...presentOf(t),id])],at:Date.now()});
-  save();render();toast(`Vitória de ${tName(t,id)} ✓`);
+  UP={id,v:0};drawUP();
+}
+function drawUP(){
+  const t=cur();
+  openModal(`<h2 class="mh">${tBall(t,UP.id,40)} ${esc(tName(t,UP.id))} bateu!</h2>
+    <p class="sub">Some os pontos das cartas que sobraram na mão dos outros jogadores:</p>
+    <div class="upv"><input id="upin" inputmode="numeric" value="${UP.v||''}" placeholder="0" oninput="UP.v=+this.value.replace(/\\D/g,'')||0"><span>pontos</span></div>
+    <div class="upbtns">
+      ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="upb" onclick="upAdd(${n})">+${n}</button>`).join('')}
+      <button class="upb w" onclick="upAdd(20)">+20<small>+2 · inverter · pular</small></button>
+      <button class="upb w" onclick="upAdd(50)">+50<small>coringa · +4</small></button>
+      <button class="upb z" onclick="UP.v=0;drawUP()">zerar</button>
+    </div>
+    <p class="hint">Números valem o próprio número (o 0 vale 0). Regra oficial da Mattel.</p>
+    <div class="actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn gold" onclick="addWin(UP.id,UP.v)">✓ Registrar</button></div>`);
+  setTimeout(()=>{const i=$('#upin');if(i){i.focus();i.select()}},30);
+}
+function upAdd(n){const i=$('#upin');UP.v=(+String(i?i.value:UP.v).replace(/\D/g,'')||0)+n;drawUP()}
+function addWin(id,pts){
+  const t=cur();if(t.closed&&!winStatus(t).byGoal){toast('Campeonato encerrado — toque em Reabrir');return}
+  const i=$('#upin');if(t.unoPts&&i)pts=+String(i.value).replace(/\D/g,'')||0;
+  snap();t.games=t.games||[];const g={id:uid(),w:id,players:[...new Set([...presentOf(t),id])],at:Date.now()};
+  if(t.unoPts)g.pts=+pts||0;
+  t.games.push(g);closeModal();save();render();toast(t.unoPts?`${tName(t,id)} +${g.pts} pontos ✓`:`Vitória de ${tName(t,id)} ✓`);
 }
 function togPres(id){
   const t=cur();let p=[...presentOf(t)];p=p.includes(id)?p.filter(x=>x!==id):[...p,id];
@@ -652,47 +766,57 @@ function togPres(id){
 }
 function toggleClose(){const t=cur();snap();t.closed=!t.closed;save();render()}
 let WG=null;
-function openWinGame(gid){const t=cur(),g=t.games.find(x=>x.id===gid);if(!g)return;WG={id:gid,w:g.w,players:new Set(g.players||t.playerIds)};drawWG()}
+function openWinGame(gid){const t=cur(),g=t.games.find(x=>x.id===gid);if(!g)return;WG={id:gid,w:g.w,pts:+g.pts||0,players:new Set(g.players||t.playerIds)};drawWG()}
 function drawWG(){
   const t=cur(),n=t.games.findIndex(x=>x.id===WG.id)+1;
-  openModal(`<h2>Partida nº ${n}</h2>
-    <label>Quem ganhou?</label><select class="inp" onchange="WG.w=this.value;WG.players.add(this.value);drawWG()">${t.playerIds.map(id=>`<option value="${id}" ${id===WG.w?'selected':''}>${esc(tName(t,id))}</option>`).join('')}</select>
-    <label>Quem jogou essa partida</label>
+  openModal(`<h2>${t.unoPts?'Rodada':'Partida'} nº ${n}</h2>
+    <label>Quem ${t.unoPts?'bateu':'ganhou'}?</label><select class="inp" onchange="WG.w=this.value;WG.players.add(this.value);drawWG()">${t.playerIds.map(id=>`<option value="${id}" ${id===WG.w?'selected':''}>${esc(tName(t,id))}</option>`).join('')}</select>
+    ${t.unoPts?`<label>Pontos que ganhou</label><input class="inp" inputmode="numeric" value="${WG.pts}" oninput="WG.pts=+this.value.replace(/\\D/g,'')||0">`:''}
+    <label>Quem jogou</label>
     <div class="pick">${t.playerIds.map(id=>`<span class="chip ${WG.players.has(id)?'on':''}" onclick="WG.players.has('${id}')?WG.players.delete('${id}'):WG.players.add('${id}');drawWG()">${tBall(t,id,20)}${esc(tName(t,id))}</span>`).join('')}</div>
     <p class="hint">Quem jogou e não ganhou soma uma derrota.</p>
-    <div class="actions"><button class="btn danger" style="margin-right:auto" onclick="delWinGame()">Excluir partida</button>
+    <div class="actions"><button class="btn danger" style="margin-right:auto" onclick="delWinGame()">Excluir</button>
     <button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn gold" onclick="saveWG()">Salvar</button></div>`);
 }
 function saveWG(){const t=cur();WG.players.add(WG.w);if(WG.players.size<2){toast('Marque pelo menos 2 jogadores');return}
-  snap();const g=t.games.find(x=>x.id===WG.id);g.w=WG.w;g.players=[...WG.players];save();closeModal();render()}
-function delWinGame(){const t=cur();snap();t.games=t.games.filter(x=>x.id!==WG.id);save();closeModal();render();toast('Partida excluída — ↩ Desfazer traz de volta')}
+  snap();const g=t.games.find(x=>x.id===WG.id);g.w=WG.w;g.players=[...WG.players];if(t.unoPts)g.pts=WG.pts;save();closeModal();render()}
+function delWinGame(){const t=cur();snap();t.games=t.games.filter(x=>x.id!==WG.id);save();closeModal();render();toast('Excluída — ↩ Desfazer traz de volta')}
 function printWins(t,blank){
-  const N=id=>esc(tName(t,id));let h=`<p class="note">${ruleSummary(t,'wins').replace(/<[^>]+>/g,'')}</p>`;
-  if(blank){const cols=15;
-    h+=`<h2>Marcação de vitórias</h2><p class="note">Em cada partida, marque um X na linha de quem ganhou. No fim, some as vitórias.</p>
+  const N=id=>esc(tName(t,id)),U=!!t.unoPts;let h=`<p class="note">${ruleSummary(t,'wins').replace(/<[^>]+>/g,'')}</p>`;
+  if(blank){const cols=U?10:15;
+    h+=`<h2>${U?'Pontos por rodada':'Marcação de vitórias'}</h2><p class="note">${U?'Em cada rodada, escreva os pontos na linha de quem bateu. No fim, some tudo.':'Em cada partida, marque um X na linha de quem ganhou. No fim, some as vitórias.'}</p>
     <table class="tally"><tr><th>${GM(t).who==='Duplas'?'Dupla':'Jogador'}</th>${Array.from({length:cols},(_,i)=>`<th>${i+1}</th>`).join('')}<th>Total</th></tr>
     ${t.playerIds.map(id=>`<tr><td>${N(id)}</td>${'<td></td>'.repeat(cols)}<td></td></tr>`).join('')}</table>`;
   }else{
     const s=standingsW(t),g=t.games||[];
-    h+=`<h2>Classificação</h2><table><tr><th>#</th><th>Jogador</th><th>V</th><th>D</th><th>J</th><th>%</th></tr>${s.map((x,i)=>`<tr><td>${i+1}</td><td>${N(x.id)}</td><td class="w">${x.V}</td><td>${x.D}</td><td>${x.J}</td><td>${x.AP}%</td></tr>`).join('')}</table>
-      <p class="note">V = Vitórias · D = Derrotas · J = Partidas jogadas · % = Aproveitamento</p>`;
-    if(g.length)h+=`<h2>Partidas (${g.length})</h2><table><tr><th style="width:40px">Nº</th><th>Vencedor</th><th>Jogaram</th></tr>${g.map((x,i)=>`<tr><td>${i+1}</td><td class="w">${N(x.w)}</td><td>${(x.players||t.playerIds).map(N).join(', ')}</td></tr>`).join('')}</table>`;
+    h+=`<h2>Classificação</h2><table><tr><th>#</th><th>Jogador</th>${U?'<th>Pts</th>':''}<th>V</th><th>D</th><th>J</th><th>%</th></tr>${s.map((x,i)=>`<tr><td>${i+1}</td><td>${N(x.id)}</td>${U?`<td class="w">${x.Pts}</td>`:''}<td class="${U?'':'w'}">${x.V}</td><td>${x.D}</td><td>${x.J}</td><td>${x.AP}%</td></tr>`).join('')}</table>
+      <p class="note">${U?'Pts = Pontos das cartas · ':''}V = Vitórias · D = Derrotas · J = Partidas jogadas · % = Aproveitamento</p>`;
+    if(g.length)h+=`<h2>${U?'Rodadas':'Partidas'} (${g.length})</h2><table><tr><th style="width:40px">Nº</th><th>${U?'Bateu':'Vencedor'}</th>${U?'<th>Pontos</th>':''}<th>Jogaram</th></tr>${g.map((x,i)=>`<tr><td>${i+1}</td><td class="w">${N(x.w)}</td>${U?`<td>${+x.pts||0}</td>`:''}<td>${(x.players||t.playerIds).map(N).join(', ')}</td></tr>`).join('')}</table>`;
   }
   return h;
 }
 
 /* ============ novo campeonato (assistente) ============ */
+const TAGS={oficial:'🏆 Oficial',popular:'🏠 Popular',rapido:'⚡ Rápido'};
+const RESET_RULES={unit:null,ab:null,won:null,ptsMode:'std',pw2:2,pl2:1,unoPts:false,goal:0,dbl:false};
 function openNew(g){
-  NT={step:g?2:1,game:null,fmt:null,name:'',sel:new Set(),q:'',dbl:false,full:true,tb:[...TB_DEF]};
+  NT={step:g?2:1,game:null,fmt:null,name:'',sel:new Set(),q:'',dbl:false,full:true,tb:[...TB_DEF],preset:null,rOpen:false};
   if(g)applyGame(g);
   drawNew();
 }
 function applyGame(g){
-  const x=GAMES[g];NT.game=g;Object.assign(NT,JSON.parse(JSON.stringify(x.rules)));NT.tb=[...TB_DEF];
+  const x=GAMES[g];NT.game=g;Object.assign(NT,RESET_RULES,JSON.parse(JSON.stringify(x.rules)));NT.tb=[...TB_DEF];
   NT.name=`Campeonato de ${x.name}`;if(!x.modes.includes(NT.fmt))NT.fmt=null;
 }
+function presetsOf(g,fmt){return((GAMES[g]||{}).presets||{})[fmt]||[]}
+function applyPreset(p){
+  const x=GAMES[NT.game];
+  Object.assign(NT,RESET_RULES,JSON.parse(JSON.stringify(x.rules)),JSON.parse(JSON.stringify(p.r)));
+  NT.tb=[...(p.r.tb||TB_DEF)];NT.preset=p.id;NT.presetName=p.name;
+}
 function pickGame(g){applyGame(g);NT.step=2;drawNew()}
-function pickMode(m){NT.fmt=m;NT.step=3;drawNew()}
+function pickMode(m){NT.fmt=m;const ps=presetsOf(NT.game,m);if(ps.length)applyPreset(ps[0]);else NT.preset=null;NT.step=3;drawNew()}
+function pickPreset(id){const p=presetsOf(NT.game,NT.fmt).find(x=>x.id===id);if(p){applyPreset(p);drawNew()}}
 function drawNew(){
   ruleCtx='new';const _m=document.querySelector('#modal-root .modal'),_sc=_m&&NT._st===NT.step?_m.scrollTop:0;NT._st=NT.step;
   const steps=`<div class="steps3">${['Jogo','Modalidade','Detalhes'].map((s,i)=>`<span class="${NT.step===i+1?'on':NT.step>i+1?'ok':''}" ${NT.step>i+1?`onclick="NT.step=${i+1};drawNew()"`:''}>${NT.step>i+1?'✓':i+1} · ${s}</span>`).join('')}</div>`;
@@ -703,18 +827,19 @@ function drawNew(){
   }
   const x=GAMES[NT.game];
   if(NT.step===2){
-    openModal(`<h2 class="mh">${gIcon(NT.game,42)} ${x.name}</h2>${steps}<p class="sub" style="margin-bottom:12px">Escolha a modalidade:</p>
-      <div class="mlist">${x.modes.map(m=>`<button class="mcard ${NT.fmt===m?'on':''}" onclick="pickMode('${m}')"><span class="mic">${MODES[m].ic}</span><span class="mtx"><b>${MODES[m].name}</b><small>${MODES[m].d}</small></span><span class="go">›</span></button>`).join('')}</div>
+    openModal(`<h2 class="mh">${gIcon(NT.game,42)} ${x.name}</h2>${steps}
+      ${x.info?`<div class="ginfo">🌎 <b>Como é jogado no mundo:</b> ${x.info}</div>`:''}
+      <p class="sub" style="margin:14px 0 12px">Escolha a modalidade:</p>
+      <div class="mlist">${x.modes.map(m=>`<button class="mcard ${NT.fmt===m?'on':''}" onclick="pickMode('${m}')"><span class="mic">${MODES[m].ic}</span><span class="mtx"><b>${MODES[m].name}</b><small>${MODES[m].d}</small><small class="pnames">${presetsOf(NT.game,m).map(p=>p.name).join(' · ')}</small></span><span class="go">›</span></button>`).join('')}</div>
       <div class="actions"><button class="btn ghost" onclick="NT.step=1;drawNew()">← Voltar</button></div>`,'wide');return;
   }
   const chips=S.players.map((p,i)=>{const on=NT.sel.has(p.id);return `<div class="chip pk ${on?'on':''}" data-id="${p.id}" data-n="${esc(p.name.toLowerCase())}" onclick="togSel('${p.id}')"><span class="ck2">${on?'✓':''}</span>${NT.game==='sinuca'?ball(i%15+1,24):avatar(p.name,i%15+1,24)}${esc(p.name)}</div>`}).join('');
-  const last=lastSameGame();
-  const n=NT.sel.size;let info='';
-  if(NT.fmt==='ko'){const m=NT.full?Math.max(1,nextPow2(n)/2):Math.ceil(n/2);info=`${m} confronto(s) na 1ª fase${2*m-n>0?` · ${2*m-n} folga(s)`:''}`}
-  else if(NT.fmt==='rr'){const k=n%2?n:n-1,d=NT.dbl?2:1;info=`${n*(n-1)/2*d} jogos em ${k*d} rodada(s) · cada ${x.one} faz ${(n-1)*d} jogo(s)`}
-  else info=`${n} ${x.who.toLowerCase()} · em cada partida todos jogam juntos`;
+  const last=lastSameGame(),n=NT.sel.size,ps=presetsOf(NT.game,NT.fmt);
   openModal(`<h2 class="mh">${gIcon(NT.game,42)} ${x.name} <small>${MODES[NT.fmt].ic} ${MODES[NT.fmt].name}</small></h2>${steps}
   <label>Nome do campeonato</label><input class="inp" id="tn" value="${esc(NT.name)}" oninput="NT.name=this.value" maxlength="60">
+  ${ps.length?`<label>Formato do jogo</label>
+  <div class="plist2">${ps.map(p=>`<button class="pcard ${NT.preset===p.id?'on':''}" onclick="pickPreset('${p.id}')"><span class="ptag ${p.tag}">${TAGS[p.tag]}</span><b>${p.name}</b><small>${p.d}</small></button>`).join('')}
+    ${NT.preset==='custom'?`<div class="pcard on"><span class="ptag custom">✏️ Personalizado</span><b>Regras do seu jeito</b><small>Você ajustou as regras abaixo. Toque num formato acima para voltar ao padrão.</small></div>`:''}</div>`:''}
   <div class="who">
     <div class="whoh"><b>Quem vai participar?</b><span class="whoc ${n>=2?'ok':''}" id="selc">${n} selecionado${n===1?'':'s'}</span></div>
     ${S.players.length?`<div class="whotools"><input class="inp sm" id="qsearch" placeholder="🔎 Buscar pelo nome" value="${esc(NT.q||'')}" oninput="NT.q=this.value;filterPick()">
@@ -725,7 +850,8 @@ function drawNew(){
   </div>
   ${NT.fmt==='ko'?`<div class="opts"><label class="opt"><input type="checkbox" ${NT.full?'checked':''} onchange="NT.full=this.checked;drawNew()"> Chave completa (2, 4, 8, 16…)</label></div>`
    :NT.fmt==='rr'?`<div class="opts"><label class="opt"><input type="checkbox" ${NT.dbl?'checked':''} onchange="NT.dbl=this.checked;drawNew()"> Ida e volta (cada confronto acontece 2 vezes)</label></div>`:''}
-  ${rulesHTML(NT,NT.fmt)}
+  <p class="rsum">📋 ${ruleSummary(NT,NT.fmt)}</p>
+  <details class="adv" ${NT.rOpen?'open':''} ontoggle="NT.rOpen=this.open"><summary>✏️ Ajustar as regras (opcional)</summary>${rulesHTML(NT,NT.fmt,true)}</details>
   <div class="actions"><button class="btn ghost" onclick="NT.step=2;drawNew()">← Voltar</button>
   <button class="btn gold" id="createbtn" ${n<2?'disabled':''} onclick="createT()">${NT.fmt==='wins'?'🏁 Criar campeonato':'🎲 Criar e sortear'}</button></div>`,'wide');
   filterPick();const m2=document.querySelector('#modal-root .modal');if(m2&&_sc)m2.scrollTop=_sc;
@@ -770,7 +896,7 @@ function renderCamps(){
   const gf=view.gf&&counts[view.gf]?view.gf:'all';
   const fil=`<div class="gfil"><span class="chip ${gf==='all'?'on':''}" onclick="view.gf='all';render()">Todos (${S.tournaments.length})</span>${Object.keys(GAMES).filter(k=>counts[k]).map(k=>`<span class="chip ${gf===k?'on':''}" onclick="view.gf='${k}';render()">${gIcon(k,22)} ${GAMES[k].name} (${counts[k]})</span>`).join('')}</div>`;
   const cards=[...S.tournaments].reverse().filter(t=>gf==='all'||GK(t)===gf).map(t=>{
-    const s=tStatus(t),pct=t.format==='wins'?(s.ch?100:Math.min(100,(+t.goal?Math.max(0,...standingsW(t).map(x=>x.V))/t.goal*100:(t.closed?100:Math.min(90,s.tot*6))))):s.tot?Math.round(s.done/s.tot*100):0;
+    const s=tStatus(t),pct=t.format==='wins'?(s.ch?100:Math.min(100,(+t.goal?Math.max(0,...standingsW(t).map(x=>t.unoPts?x.Pts:x.V))/t.goal*100:(t.closed?100:Math.min(90,s.tot*6))))):s.tot?Math.round(s.done/s.tot*100):0;
     return `<div class="card tcard" style="--c1:${GM(t).c[0]}" onclick="go('tour','${t.id}')">
       <div class="tch">${gIcon(GK(t),44)}<div><span class="gname">${GM(t).name}</span><span class="badge ${t.format}">${MODES[t.format].ic} ${MODES[t.format].name}</span></div></div>
       <h3>${esc(t.name)}</h3>
@@ -858,7 +984,7 @@ function createT(){
   const ids=S.players.filter(p=>NT.sel.has(p.id)).map(p=>p.id);
   if(ids.length<2)return;
   const t={id:uid(),name:NT.name.trim()||`Campeonato de ${GAMES[NT.game].name}`,game:NT.game,format:NT.fmt,createdAt:Date.now(),playerIds:ids,
-    names:{},balls:{},pw:NT.pw,pd:NT.pd,pl:NT.pl,dbl:NT.dbl,full:NT.full,useScore:!!NT.useScore,scoreMode:NT.scoreMode,frames:NT.frames,allowDraw:NT.allowDraw,goal:NT.goal||0,
+    names:{},balls:{},pw:NT.pw,pd:NT.pd,pl:NT.pl,dbl:NT.dbl,full:NT.full,ptsMode:NT.ptsMode||'std',pw2:NT.pw2,pl2:NT.pl2,unit:NT.unit||null,ab:NT.ab||null,won:NT.won||null,unoPts:!!NT.unoPts,presetName:NT.preset==='custom'?'Regras personalizadas':(NT.presetName||''),useScore:!!NT.useScore,scoreMode:NT.scoreMode,frames:NT.frames,allowDraw:NT.allowDraw,goal:NT.goal||0,
     tb:[...NT.tb],score:{},r0:[],win:{},over:{},matches:[],games:[],champSeen:null};
   t.phones={};ids.forEach(id=>{const p=S.players.find(p=>p.id===id);t.names[id]=p.name;t.phones[id]=p.phone||'';t.balls[id]=pBall(id)});
   doDraw(t);S.tournaments.push(t);save();closeModal();go('tour',t.id);
@@ -1111,8 +1237,9 @@ function schedule(ids,dbl){
 }
 /* ============ regras do jogo (editáveis) ============ */
 const TB_DEF=['V','SP','PP','CD','D'];
-function tbName(o,k){const u=uPl(o),won=GM(o).won||'ganhas';
-  return{V:'Mais vitórias',SP:`Melhor saldo de ${u}`,PP:`Mais ${u} ${won}`,CD:'Confronto direto (quem ganhou o jogo entre eles)',D:'Menos derrotas'}[k]}
+function tbName(o,k){const u=uPl(o),won=wonOf(o);
+  return{V:'Mais vitórias',SP:`Melhor saldo de ${u}`,PP:`Mais ${u} ${won}`,CD:'Confronto direto (quem fez mais pontos nos jogos entre eles)',D:'Menos derrotas',
+    SA:`Melhor média de ${u} (pró ÷ contra)`,SB:'Sonneborn-Berger (força dos adversários vencidos)'}[k]||k}
 let ruleCtx='new';
 const ruleSrc=()=>ruleCtx==='new'?NT:cur();
 const hasSc=v=>v!==undefined&&v!==null&&v!=='';
@@ -1122,8 +1249,16 @@ function scHint(o){const f=+o.frames||0,sm=smode(o);return sm==='bestof'?` — m
 function chipText(o){const f=+o.frames||0,sm=smode(o),u=uPl(o);
   if(!o.useScore)return 'Sem placar'+(o.allowDraw===false?' · sem empate':'');
   return(sm==='bestof'?`Melhor de ${f} ${u}`:sm==='total'&&f?`${f} ${u} por jogo`:`Placar de ${u}`)+(o.allowDraw===false&&sm!=='bestof'?' · sem empate':'')}
+function ptsSummary(o){
+  const sg=uSg(o),fem=['partida','queda','ficha','rodada'].includes(sg);
+  if(o.useScore&&o.ptsMode==='frames')return `Pontos: 1 ponto por ${sg} vencid${fem?'a':'o'}.`;
+  if(o.useScore&&o.ptsMode==='sets')return `Pontos: vitória com 2 ou mais ${uPl(o)} de diferença = ${fmtN(o.pw??3)}; vitória apertada = ${fmtN(o.pw2??2)}; derrota apertada = ${fmtN(o.pl2??1)}; derrota = ${fmtN(o.pl??0)}.`;
+  return `Pontos: vitória ${fmtN(o.pw??3)} · empate ${fmtN(o.pd??1)} · derrota ${fmtN(o.pl??0)}.`;
+}
 function ruleSummary(o,fmt){
   if(fmt==='wins'){const g=+o.goal||0;
+    if(o.unoPts)return 'Quem bate (fica sem cartas) ganha os pontos das cartas que sobraram na mão dos outros: número = valor da carta, +2/inverter/pular = 20, coringa e +4 = 50. '
+      +(g?`Quem chegar primeiro a <b>${g} pontos</b> é o campeão.`:'Quando você encerrar, quem tiver <b>mais pontos</b> é o campeão.');
     return(g?`Quem chegar primeiro a <b>${g} vitórias</b> é o campeão.`:'Sem meta: quando você encerrar o campeonato, quem tiver <b>mais vitórias</b> é o campeão.')
       +' Em cada partida todos jogam juntos: quem ganhou soma uma vitória e quem jogou e não ganhou soma uma derrota. Desempate: menos derrotas.'}
   const f=+o.frames||0,sm=smode(o),u=uPl(o),parts=[];
@@ -1131,38 +1266,47 @@ function ruleSummary(o,fmt){
     if(sm==='bestof')parts.push(`Melhor de <b>${f} ${u}</b>: vence quem ganhar ${need(o)} primeiro.`);
     else if(sm==='total'&&f){parts.push(`Cada jogo tem <b>${f} ${u}</b>. Vence quem ganhar mais.`);if(fmt==='rr'&&o.allowDraw!==false&&f%2===0)parts.push(`${f/2} x ${f/2} é <b>empate</b>.`)}
     else{parts.push(`Placar livre de ${u}: vence quem fizer mais.`);if(fmt==='rr'&&o.allowDraw!==false)parts.push('Placar igual é <b>empate</b>.')}
-    if(fmt==='ko'&&sm!=='bestof')parts.push('No mata-mata não existe empate: se empatar, você escolhe quem passa.');
+    if(fmt==='ko'&&sm!=='bestof')parts.push('No mata-mata não existe empate: se empatar, você escolhe quem passa (pênaltis, desempate etc.).');
     if(fmt==='rr'&&sm!=='bestof'&&o.allowDraw===false)parts.push('Empate não é permitido: placar igual fica pendente até o desempate.');
   }else parts.push(fmt==='ko'?'Sem placar: você só marca quem venceu.':'Sem placar: você marca '+(o.allowDraw===false?'vitória ou derrota.':'vitória, empate ou derrota.'));
-  if(fmt==='rr')parts.push(`Pontos: vitória ${fmtN(o.pw??3)} · empate ${fmtN(o.pd??1)} · derrota ${fmtN(o.pl??0)}.`);
+  if(fmt==='rr')parts.push(ptsSummary(o));
   return parts.join(' ');
 }
-function rulesHTML(o,fmt){
-  if(fmt==='wins')return `<label>Regras</label>
-    <div class="opts" style="margin-top:0"><span class="opt">Meta de vitórias <input type="number" min="0" value="${+o.goal||0}" onchange="ruleSet('goal',Math.max(0,+this.value||0))"> <small class="sub">(0 = sem meta)</small></span></div>
-    <p class="rsum">📋 ${ruleSummary(o,fmt)}</p>`;
-  const tb=o.tb||TB_DEF,sm=smode(o),u=uPl(o);
-  return `<label>Regras do jogo</label>
-  <div class="opts" style="margin-top:0">
+function rulesHTML(o,fmt,noSum){
+  if(fmt==='wins')return `${noSum?'':'<label>Regras</label>'}
+    <div class="opts" style="margin-top:${noSum?'12px':'0'}">
+      ${GK(o)==='uno'?`<span class="opt">Contar <select onchange="ruleSet('unoPts',this.value==='1')"><option value="0" ${o.unoPts?'':'selected'}>vitórias</option><option value="1" ${o.unoPts?'selected':''}>pontos das cartas (oficial)</option></select></span>`:''}
+      <span class="opt">Meta de ${o.unoPts?'pontos':'vitórias'} <input type="number" min="0" value="${+o.goal||0}" onchange="ruleSet('goal',Math.max(0,+this.value||0))"> <small class="sub">(0 = sem meta)</small></span></div>
+    ${noSum?'':`<p class="rsum">📋 ${ruleSummary(o,fmt)}</p>`}`;
+  const tb=o.tb||TB_DEF,sm=smode(o),u=uPl(o),sg=uSg(o),pm=o.useScore?(o.ptsMode||'std'):'std',fem=['partida','queda','ficha','rodada'].includes(sg);
+  return `${noSum?'':'<label>Regras do jogo</label>'}
+  <div class="opts" style="margin-top:${noSum?'12px':'0'}">
     <label class="opt"><input type="checkbox" ${o.useScore?'checked':''} onchange="ruleSet('useScore',this.checked)"> Anotar placar (${u})</label>
     ${o.useScore?`<span class="opt">Placar <select onchange="ruleSet('scoreMode',this.value)">
       <option value="free" ${sm==='free'?'selected':''}>livre</option>
       <option value="total" ${sm==='total'?'selected':''}>total fixo de</option>
       <option value="bestof" ${sm==='bestof'?'selected':''}>melhor de</option></select>
       ${sm!=='free'?`<input type="number" min="1" max="99" value="${+o.frames||(sm==='bestof'?3:6)}" onchange="ruleSet('frames',Math.max(1,+this.value||1))"> ${u}`:''}</span>`:''}
-    ${fmt==='rr'&&!(o.useScore&&sm==='bestof')?`<label class="opt"><input type="checkbox" ${o.allowDraw!==false?'checked':''} onchange="ruleSet('allowDraw',this.checked)"> Permitir empate</label>`:''}
+    ${fmt==='rr'&&!(o.useScore&&sm==='bestof')&&pm==='std'?`<label class="opt"><input type="checkbox" ${o.allowDraw!==false?'checked':''} onchange="ruleSet('allowDraw',this.checked)"> Permitir empate</label>`:''}
   </div>
   ${fmt==='rr'?`<div class="opts">
-    <span class="opt">Vitória <input type="number" min="0" step="0.5" value="${o.pw??3}" onchange="ruleSet('pw',+this.value||0)"> pts</span>
-    <span class="opt">Empate <input type="number" min="0" step="0.5" value="${o.pd??1}" onchange="ruleSet('pd',+this.value||0)"> pts</span>
-    <span class="opt">Derrota <input type="number" min="0" step="0.5" value="${o.pl??0}" onchange="ruleSet('pl',+this.value||0)"> pts</span></div>
+    ${o.useScore?`<span class="opt">Pontuação <select onchange="ruleSet('ptsMode',this.value)">
+      <option value="std" ${pm==='std'?'selected':''}>vitória / empate / derrota</option>
+      <option value="sets" ${pm==='sets'?'selected':''}>pela diferença de ${u} (como no vôlei)</option>
+      <option value="frames" ${pm==='frames'?'selected':''}>1 ponto por ${sg} vencid${fem?'a':'o'}</option></select></span>`:''}</div>
+  ${pm==='frames'?'':`<div class="opts">
+    <span class="opt">${pm==='sets'?'Vitória folgada':'Vitória'} <input type="number" min="0" step="0.5" value="${o.pw??3}" onchange="ruleSet('pw',+this.value||0)"> pts</span>
+    ${pm==='sets'?`<span class="opt">Vitória apertada <input type="number" min="0" step="0.5" value="${o.pw2??2}" onchange="ruleSet('pw2',+this.value||0)"> pts</span>
+      <span class="opt">Derrota apertada <input type="number" min="0" step="0.5" value="${o.pl2??1}" onchange="ruleSet('pl2',+this.value||0)"> pts</span>`
+     :`<span class="opt">Empate <input type="number" min="0" step="0.5" value="${o.pd??1}" onchange="ruleSet('pd',+this.value||0)"> pts</span>`}
+    <span class="opt">Derrota${pm==='sets'?' folgada':''} <input type="number" min="0" step="0.5" value="${o.pl??0}" onchange="ruleSet('pl',+this.value||0)"> pts</span></div>`}
   <label>Desempate (quando empatar em pontos)</label>
   <div class="tbl">${tb.map((k,i)=>`<div class="tbi"><b>${i+1}º</b><span>${tbName(o,k)}</span>
     <button class="x" title="Subir" onclick="tbMove(${i},-1)" ${i?'':'disabled'}>↑</button><button class="x" title="Descer" onclick="tbMove(${i},1)" ${i<tb.length-1?'':'disabled'}>↓</button></div>`).join('')}</div>`:''}
-  <p class="rsum">📋 ${ruleSummary(o,fmt)}</p>`;
+  ${noSum?'':`<p class="rsum">📋 ${ruleSummary(o,fmt)}</p>`}`;
 }
 function ruleSet(k,v){
-  if(ruleCtx==='new'){NT[k]=v;if(k==='scoreMode'&&v!=='free'&&!+NT.frames)NT.frames=v==='bestof'?3:6;drawNew();return}
+  if(ruleCtx==='new'){NT[k]=v;NT.preset='custom';if(k==='scoreMode'&&v!=='free'&&!+NT.frames)NT.frames=v==='bestof'?3:6;drawNew();return}
   const t=cur();snap();t[k]=v;if(k==='scoreMode'&&v!=='free'&&!+t.frames)t.frames=v==='bestof'?3:6;recompute(t);save();render();openEditT();
 }
 function tbMove(i,d){const tb=[...(ruleSrc().tb||TB_DEF)],j=i+d;if(j<0||j>=tb.length)return;[tb[i],tb[j]]=[tb[j],tb[i]];ruleSet('tb',tb)}
@@ -1194,41 +1338,55 @@ function checkScore(t,sa,sb){
 }
 
 /* ============ classificação ============ */
-function h2h(t,p,q){let pts=0;const pw=t.pw??3,pd=t.pd??1,pl=t.pl??0;
-  t.matches.forEach(m=>{if(m.bye||!m.w)return;if(!((m.a===p&&m.b===q)||(m.a===q&&m.b===p)))return;pts+=m.w==='DRAW'?pd:m.w===p?pw:pl});return pts}
+function mPts(t,m){
+  const pw=t.pw??3,pd=t.pd??1,pl=t.pl??0;
+  if(m.w==='DRAW'){if(t.useScore&&t.ptsMode==='frames'&&hasSc(m.sa)&&hasSc(m.sb))return[+m.sa,+m.sb];return[pd,pd]}
+  const aw=m.w===m.a,sc=t.useScore&&hasSc(m.sa)&&hasSc(m.sb);
+  if(sc&&t.ptsMode==='frames')return[+m.sa,+m.sb];
+  if(sc&&t.ptsMode==='sets'){const close=Math.abs(m.sa-m.sb)<2,w=close?(t.pw2??2):pw,l=close?(t.pl2??1):pl;return aw?[w,l]:[l,w]}
+  return aw?[pw,pl]:[pl,pw];
+}
+function h2h(t,p,q){let pts=0;
+  t.matches.forEach(m=>{if(m.bye||!m.w)return;if(!((m.a===p&&m.b===q)||(m.a===q&&m.b===p)))return;const [pa,pb]=mPts(t,m);pts+=m.a===p?pa:pb});return pts}
+const ratio=s=>s.PC?s.PP/s.PC:(s.PP?1e9:0);
 function cmpSt(t,x,y){
   if(y.P!==x.P)return y.P-x.P;
   for(const k of(t.tb||TB_DEF)){let d=0;
     if(k==='V')d=y.V-x.V;else if(k==='SP')d=(y.PP-y.PC)-(x.PP-x.PC);else if(k==='PP')d=y.PP-x.PP;
     else if(k==='D')d=x.D-y.D;else if(k==='CD')d=h2h(t,y.id,x.id)-h2h(t,x.id,y.id);
+    else if(k==='SA')d=ratio(y)-ratio(x);else if(k==='SB')d=(y.SB||0)-(x.SB||0);
     if(d)return d}
   return 0;
 }
 function standings(t){
-  const pw=t.pw??3,pd=t.pd??1,pl=t.pl??0,st={};
-  t.playerIds.forEach(id=>st[id]={id,P:0,J:0,V:0,E:0,D:0,PP:0,PC:0});
+  const st={};
+  t.playerIds.forEach(id=>st[id]={id,P:0,J:0,V:0,E:0,D:0,PP:0,PC:0,SB:0});
   t.matches.forEach(m=>{
     if(m.bye||!m.w||!st[m.a]||!st[m.b])return;const A=st[m.a],B=st[m.b];A.J++;B.J++;
-    if(m.w==='DRAW'){A.E++;B.E++;A.P+=pd;B.P+=pd}
-    else{const W=m.w===m.a?A:B,L=W===A?B:A;W.V++;L.D++;W.P+=pw;L.P+=pl}
+    const [pa,pb]=mPts(t,m);A.P+=pa;B.P+=pb;
+    if(m.w==='DRAW'){A.E++;B.E++}else{const W=m.w===m.a?A:B,L=W===A?B:A;W.V++;L.D++}
     if(t.useScore&&hasSc(m.sa)&&hasSc(m.sb)){A.PP+=+m.sa;A.PC+=+m.sb;B.PP+=+m.sb;B.PC+=+m.sa}
   });
-  const mx=Math.max(pw,pd,pl)||1;
+  // Sonneborn-Berger: pontos dos adversários vencidos + metade dos pontos de quem empatou
+  t.matches.forEach(m=>{if(m.bye||!m.w||!st[m.a]||!st[m.b])return;const A=st[m.a],B=st[m.b];
+    if(m.w==='DRAW'){A.SB+=B.P/2;B.SB+=A.P/2}else if(m.w===m.a)A.SB+=B.P;else B.SB+=A.P});
+  const sm=smode(t),mx=t.useScore&&t.ptsMode==='frames'?(sm==='bestof'?need(t):(+t.frames||1)):Math.max(t.pw??3,t.pd??1,t.pl??0,t.ptsMode==='sets'?(t.pw2??2):0)||1;
   return Object.values(st).map(s=>(s.AP=s.J?Math.round(s.P/(s.J*mx)*100):0,s.SP=s.PP-s.PC,s))
     .sort((x,y)=>cmpSt(t,x,y)||tName(t,x.id).localeCompare(tName(t,y.id)));
 }
-function lab(t,k){const ab=GM(t).ab;return k==='PP'?ab[0]:k==='PC'?ab[1]:k==='SP'?ab[2]:k}
+function lab(t,k){const ab=abOf(t);return k==='PP'?ab[0]:k==='PC'?ab[1]:k==='SP'?ab[2]:k}
 function TIPS(t){
   if(t.format==='wins')return{
-    '#':'<b># — Posição</b><br>Ordem: mais vitórias → menos derrotas.',
-    V:'<b>V — Vitórias</b><br>Partidas que o jogador ganhou.',
-    D:'<b>D — Derrotas</b><br>Partidas que o jogador jogou e não ganhou.',
-    J:'<b>J — Partidas jogadas</b><br>Quantas partidas o jogador participou.',
+    '#':t.unoPts?'<b># — Posição</b><br>Ordem: mais pontos → mais vitórias.':'<b># — Posição</b><br>Ordem: mais vitórias → menos derrotas.',
+    Pts:'<b>Pts — Pontos das cartas</b><br>Soma dos pontos ganhos nas rodadas em que bateu (regra oficial).',
+    V:'<b>V — Vitórias</b><br>Partidas que ganhou.',
+    D:'<b>D — Derrotas</b><br>Partidas que jogou e não ganhou.',
+    J:'<b>J — Partidas jogadas</b><br>Quantas partidas participou.',
     '%':'<b>% — Aproveitamento</b><br>Vitórias ÷ partidas jogadas.'};
-  const u=uPl(t),U=cap(u),ab=GM(t).ab,won=GM(t).won||'ganhas';
+  const u=uPl(t),U=cap(u),ab=abOf(t),won=wonOf(t);
   return{
   '#':`<b># — Posição</b><br>Ordem: pontos, depois ${(t.tb||TB_DEF).map(k=>tbName(t,k).toLowerCase()).join(' → ')}. Dá para mudar em ⚙️ Editar.`,
-  P:`<b>P — Pontos</b><br>Vitória = ${fmtN(t.pw??3)} · Empate = ${fmtN(t.pd??1)} · Derrota = ${fmtN(t.pl??0)} ponto(s).`,
+  P:`<b>P — Pontos</b><br>${ptsSummary(t).replace('Pontos: ','')}`,
   J:'<b>J — Jogos</b><br>Quantos jogos já disputou.',
   V:'<b>V — Vitórias</b><br>Jogos que ganhou.',
   E:'<b>E — Empates</b><br>Jogos que terminaram empatados.',
@@ -1266,7 +1424,7 @@ function renderRR(t){
     <td class="n"><div>${tBall(t,s.id,22)}${esc(tName(t,s.id))}</div></td>
     ${cols.map(k=>`<td class="${k==='P'?'pts':''}">${val(s,k)}</td>`).join('')}</tr>`).join('');
   return `<div class="toolbar"><button class="btn ghost sm" onclick="openRRMatch()">＋ Adicionar jogo</button>
-    <span class="rulechip" data-tip="${esc(ruleSummary(t,'rr'))}">📋 ${chipText(t)}</span>
+    <span class="rulechip" data-tip="${esc((t.presetName?'<b>'+t.presetName+'</b><br>':'')+ruleSummary(t,'rr'))}">📋 ${chipText(t)}</span>
     <span class="tip">${t.useScore?`✍️ Digite o placar (${uPl(t)}) — o resultado sai sozinho · ✎ edita o jogo`:'👆 Toque em quem venceu ou em Empate · toque de novo para desfazer · ✎ edita o jogo'}</span></div>
   <div class="rrgrid"><div class="card">${rounds}</div>
   <div class="card sticky"><h4 style="font-family:'Fredoka';font-size:24px;letter-spacing:1.3px;margin-bottom:8px">Classificação</h4>
