@@ -404,6 +404,17 @@ details.adv summary{cursor:pointer;color:var(--muted);font-size:13px}
   .rm{gap:4px;padding:8px 6px}.rm .ball{display:none}.rp{padding:6px 5px}.edit{width:26px}
   .brand h1{font-size:21px;letter-spacing:1px}.brand span{display:none}.logo{width:38px;height:38px}
 }
+.who{margin-top:16px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.whoh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.whoh b{font-size:16px}
+.whoc{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.08);color:var(--muted);white-space:nowrap}
+.whoc.ok{background:rgba(34,197,94,.16);color:#b9f5cf}
+.whotools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px}
+.inp.sm{padding:9px 12px;font-size:14px;min-width:170px;flex:1}
+.pick.big{max-height:300px}
+.chip .ck2{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0}
+.chip.on .ck2{background:linear-gradient(135deg,var(--p2),var(--p3));border-color:transparent;color:#fff}
+.chip.pk:not(.on){opacity:.75}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:200;width:100%;height:100%}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14153a;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;z-index:120;font-size:14px;animation:rise .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media(max-width:600px){
@@ -672,7 +683,7 @@ function printWins(t,blank){
 
 /* ============ novo campeonato (assistente) ============ */
 function openNew(g){
-  NT={step:g?2:1,game:null,fmt:null,name:'',sel:new Set(S.players.map(p=>p.id)),dbl:false,full:true,tb:[...TB_DEF]};
+  NT={step:g?2:1,game:null,fmt:null,name:'',sel:new Set(),q:'',dbl:false,full:true,tb:[...TB_DEF]};
   if(g)applyGame(g);
   drawNew();
 }
@@ -683,7 +694,7 @@ function applyGame(g){
 function pickGame(g){applyGame(g);NT.step=2;drawNew()}
 function pickMode(m){NT.fmt=m;NT.step=3;drawNew()}
 function drawNew(){
-  ruleCtx='new';
+  ruleCtx='new';const _m=document.querySelector('#modal-root .modal'),_sc=_m&&NT._st===NT.step?_m.scrollTop:0;NT._st=NT.step;
   const steps=`<div class="steps3">${['Jogo','Modalidade','Detalhes'].map((s,i)=>`<span class="${NT.step===i+1?'on':NT.step>i+1?'ok':''}" ${NT.step>i+1?`onclick="NT.step=${i+1};drawNew()"`:''}>${NT.step>i+1?'✓':i+1} · ${s}</span>`).join('')}</div>`;
   if(NT.step===1){
     openModal(`<h2>Novo campeonato</h2>${steps}<p class="sub" style="margin-bottom:12px">Qual jogo vai ser?</p>
@@ -696,23 +707,28 @@ function drawNew(){
       <div class="mlist">${x.modes.map(m=>`<button class="mcard ${NT.fmt===m?'on':''}" onclick="pickMode('${m}')"><span class="mic">${MODES[m].ic}</span><span class="mtx"><b>${MODES[m].name}</b><small>${MODES[m].d}</small></span><span class="go">›</span></button>`).join('')}</div>
       <div class="actions"><button class="btn ghost" onclick="NT.step=1;drawNew()">← Voltar</button></div>`,'wide');return;
   }
-  const chips=S.players.map((p,i)=>`<div class="chip ${NT.sel.has(p.id)?'on':''}" onclick="togSel('${p.id}')">${NT.game==='sinuca'?ball(i%15+1,24):avatar(p.name,i%15+1,24)}${esc(p.name)}</div>`).join('');
+  const chips=S.players.map((p,i)=>{const on=NT.sel.has(p.id);return `<div class="chip pk ${on?'on':''}" data-id="${p.id}" data-n="${esc(p.name.toLowerCase())}" onclick="togSel('${p.id}')"><span class="ck2">${on?'✓':''}</span>${NT.game==='sinuca'?ball(i%15+1,24):avatar(p.name,i%15+1,24)}${esc(p.name)}</div>`}).join('');
+  const last=lastSameGame();
   const n=NT.sel.size;let info='';
   if(NT.fmt==='ko'){const m=NT.full?Math.max(1,nextPow2(n)/2):Math.ceil(n/2);info=`${m} confronto(s) na 1ª fase${2*m-n>0?` · ${2*m-n} folga(s)`:''}`}
   else if(NT.fmt==='rr'){const k=n%2?n:n-1,d=NT.dbl?2:1;info=`${n*(n-1)/2*d} jogos em ${k*d} rodada(s) · cada ${x.one} faz ${(n-1)*d} jogo(s)`}
   else info=`${n} ${x.who.toLowerCase()} · em cada partida todos jogam juntos`;
   openModal(`<h2 class="mh">${gIcon(NT.game,42)} ${x.name} <small>${MODES[NT.fmt].ic} ${MODES[NT.fmt].name}</small></h2>${steps}
   <label>Nome do campeonato</label><input class="inp" id="tn" value="${esc(NT.name)}" oninput="NT.name=this.value" maxlength="60">
+  <div class="who">
+    <div class="whoh"><b>Quem vai participar?</b><span class="whoc ${n>=2?'ok':''}" id="selc">${n} selecionado${n===1?'':'s'}</span></div>
+    ${S.players.length?`<div class="whotools"><input class="inp sm" id="qsearch" placeholder="🔎 Buscar pelo nome" value="${esc(NT.q||'')}" oninput="NT.q=this.value;filterPick()">
+      <span><button class="link" onclick="selAll()">marcar todos</button> · <button class="link" onclick="NT.sel=new Set();drawNew()">limpar</button>${last?` · <button class="link" onclick="useLast()">mesmos do último (${last.playerIds.length})</button>`:''}</span></div>
+    <div class="pick big" id="pickbox">${chips}</div>`:`<p class="sub">Ninguém cadastrado ainda — adicione abaixo.</p>`}
+    <div class="addrow" style="margin-top:10px"><input class="inp" id="qa" placeholder="Cadastrar ${x.one==='dupla'?'nova dupla':'novo '+x.one} (nome)" onkeydown="if(event.key==='Enter')quickAdd()"><button class="btn ghost" onclick="quickAdd()">＋</button></div>
+    <p class="hint" id="selinfo">${selInfo(x,n)}</p>
+  </div>
   ${NT.fmt==='ko'?`<div class="opts"><label class="opt"><input type="checkbox" ${NT.full?'checked':''} onchange="NT.full=this.checked;drawNew()"> Chave completa (2, 4, 8, 16…)</label></div>`
    :NT.fmt==='rr'?`<div class="opts"><label class="opt"><input type="checkbox" ${NT.dbl?'checked':''} onchange="NT.dbl=this.checked;drawNew()"> Ida e volta (cada confronto acontece 2 vezes)</label></div>`:''}
   ${rulesHTML(NT,NT.fmt)}
-  <label style="display:flex;justify-content:space-between;align-items:center">${x.who} (${n})
-    <span><button class="link" onclick="NT.sel=new Set(S.players.map(p=>p.id));drawNew()">todos</button> · <button class="link" onclick="NT.sel=new Set();drawNew()">nenhum</button></span></label>
-  ${S.players.length?`<div class="pick">${chips}</div>`:`<p class="sub">Ninguém cadastrado ainda — adicione abaixo.</p>`}
-  <div class="addrow" style="margin-top:10px"><input class="inp" id="qa" placeholder="Adicionar ${x.one} (nome)" onkeydown="if(event.key==='Enter')quickAdd()"><button class="btn ghost" onclick="quickAdd()">＋</button></div>
-  <p class="hint">${n>=2?info:`Selecione pelo menos 2 ${x.who.toLowerCase()}`}</p>
   <div class="actions"><button class="btn ghost" onclick="NT.step=2;drawNew()">← Voltar</button>
-  <button class="btn gold" ${n<2?'disabled':''} onclick="createT()">${NT.fmt==='wins'?'🏁 Criar campeonato':'🎲 Criar e sortear'}</button></div>`,'wide');
+  <button class="btn gold" id="createbtn" ${n<2?'disabled':''} onclick="createT()">${NT.fmt==='wins'?'🏁 Criar campeonato':'🎲 Criar e sortear'}</button></div>`,'wide');
+  filterPick();const m2=document.querySelector('#modal-root .modal');if(m2&&_sc)m2.scrollTop=_sc;
 }
 
 /* ============ navegação ============ */
@@ -809,7 +825,28 @@ function askConfirm(msg,yes,label='Confirmar'){
   <div class="actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn danger" onclick="closeModal();_yes&&_yes()">${label}</button></div>`);
 }
 
-function togSel(id){NT.sel.has(id)?NT.sel.delete(id):NT.sel.add(id);drawNew()}
+function selInfo(x,n){
+  if(n<2)return `Toque nos nomes para marcar quem vai jogar (mínimo 2 ${x.who.toLowerCase()}).`;
+  if(NT.fmt==='ko'){const m=NT.full?Math.max(1,nextPow2(n)/2):Math.ceil(n/2);return `${m} confronto(s) na 1ª fase${2*m-n>0?` · ${2*m-n} folga(s)`:''}`}
+  if(NT.fmt==='rr'){const k=n%2?n:n-1,d=NT.dbl?2:1;return `${n*(n-1)/2*d} jogos em ${k*d} rodada(s) · cada ${x.one} faz ${(n-1)*d} jogo(s)`}
+  return `${n} ${x.who.toLowerCase()} · em cada partida todos jogam juntos`;
+}
+function togSel(id){
+  NT.sel.has(id)?NT.sel.delete(id):NT.sel.add(id);
+  const el=document.querySelector(`#pickbox [data-id="${id}"]`);if(!el){drawNew();return}
+  const on=NT.sel.has(id);el.classList.toggle('on',on);el.querySelector('.ck2').textContent=on?'✓':'';
+  const n=NT.sel.size,x=GAMES[NT.game],c=$('#selc');
+  if(c){c.textContent=`${n} selecionado${n===1?'':'s'}`;c.classList.toggle('ok',n>=2)}
+  const inf=$('#selinfo');if(inf)inf.textContent=selInfo(x,n);
+  const b=$('#createbtn');if(b)b.disabled=n<2;
+}
+function filterPick(){
+  const q=(NT.q||'').trim().toLowerCase();
+  document.querySelectorAll('#pickbox .chip').forEach(c=>c.style.display=!q||c.dataset.n.includes(q)?'':'none');
+}
+function selAll(){const q=(NT.q||'').trim().toLowerCase();S.players.forEach(p=>{if(!q||p.name.toLowerCase().includes(q))NT.sel.add(p.id)});drawNew()}
+function lastSameGame(){return [...S.tournaments].reverse().find(t=>GK(t)===NT.game&&t.playerIds.some(id=>S.players.some(p=>p.id===id)))}
+function useLast(){const t=lastSameGame();if(!t)return;NT.sel=new Set(t.playerIds.filter(id=>S.players.some(p=>p.id===id)));NT.q='';drawNew();toast(`${NT.sel.size} participante(s) do "${t.name}" marcados`)}
 function quickAdd(){
   const v=$('#qa').value.trim();if(!v)return;
   let p=S.players.find(x=>x.name.toLowerCase()===v.toLowerCase());
