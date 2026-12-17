@@ -1,13 +1,13 @@
 {
-  "name": "Amigos do Bilhar",
-  "short_name": "Bilhar",
-  "description": "Campeonatos de sinuca: pontos corridos e mata-mata, com sorteio e chaveamento.",
+  "name": "Amigos dos Jogos",
+  "short_name": "Amigos dos Jogos",
+  "description": "Campeonatos de futebol, vôlei, futevôlei, truco, uno, xadrez, dama e sinuca: pontos corridos, mata-mata e vitórias.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#06120c",
-  "theme_color": "#4a2810",
+  "background_color": "#0a0b1e",
+  "theme_color": "#0a0b1e",
   "lang": "pt-BR",
   "icons": [
     {

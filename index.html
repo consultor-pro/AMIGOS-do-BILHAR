@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amigos do Bilhar — Campeonatos</title>
-<meta name="description" content="Pontos corridos, mata-mata, tabela e classificação.">
+<title>Amigos dos Jogos — Campeonatos</title>
+<meta name="description" content="Futebol, vôlei, futevôlei, truco, uno, xadrez, dama e sinuca: pontos corridos, mata-mata e muito mais.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WC Desenvolvimento de Software">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Amigos do Bilhar — Campeonatos de Sinuca">
-<meta property="og:description" content="Pontos corridos, mata-mata, tabela e classificação.">
+<meta property="og:title" content="Amigos dos Jogos — Campeonatos">
+<meta property="og:description" content="Futebol, vôlei, futevôlei, truco, uno, xadrez, dama e sinuca: pontos corridos, mata-mata e muito mais.">
 <meta property="og:url" content="https://consultor-pro.github.io/AMIGOS-do-BILHAR/">
-<meta property="og:image" content="https://consultor-pro.github.io/AMIGOS-do-BILHAR/og-amigos-do-bilhar.jpg?v=2">
-<meta property="og:image:secure_url" content="https://consultor-pro.github.io/AMIGOS-do-BILHAR/og-amigos-do-bilhar.jpg?v=2">
+<meta property="og:image" content="https://consultor-pro.github.io/AMIGOS-do-BILHAR/og-amigos-dos-jogos.jpg?v=3">
+<meta property="og:image:secure_url" content="https://consultor-pro.github.io/AMIGOS-do-BILHAR/og-amigos-dos-jogos.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://consultor-pro.github.io/AMIGOS-do-BILHAR/og-amigos-do-bilhar.jpg?v=2">
+<meta name="twitter:image" content="https://consultor-pro.github.io/AMIGOS-do-BILHAR/og-amigos-dos-jogos.jpg?v=3">
 <script id="wc-instalar">
 /* Tela "Instalar app" — aparece quando o link é aberto com ?instalar (botão do e-mail) */
 (function () {
-  var NOME = "Amigos do Bilhar", ICONE = "icons/icon-192.png", COR = "#2e7d32";
+  var NOME = "Amigos dos Jogos", ICONE = "icons/icon-192.png", COR = "#7c3aed";
   var q = new URLSearchParams(location.search);
   if (!q.has('instalar')) return;
   var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
@@ -89,19 +89,19 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
 })();
 </script>
-<meta name="theme-color" content="#4a2810">
+<meta name="theme-color" content="#0a0b1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Amigos do Bilhar">
+<meta name="apple-mobile-web-app-title" content="Amigos dos Jogos">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06120c; --felt:#0f5a37; --felt2:#0a3f27; --felt3:#0c4a2f;
-  --wood:#6b3d1c; --wood2:#3e220e; --gold:#e9b44c; --gold2:#f7d48a;
-  --cream:#f4efe2; --muted:#9fb8a8; --line:rgba(233,180,76,.18);
+  --wood:#6b3d1c; --wood2:#3e220e; --gold:#ffb547; --gold2:#ffd889;
+  --cream:#f4efe2; --muted:#9fb8a8; --line:rgba(255,181,71,.18);
   --card:rgba(255,255,255,.045); --red:#e0574a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -109,8 +109,8 @@ html,body{min-height:100%}
 body{
   font-family:'Outfit',system-ui,sans-serif;color:var(--cream);
   background:
-    radial-gradient(1200px 700px at 50% -10%, rgba(25,120,75,.55), transparent 60%),
-    radial-gradient(900px 600px at 100% 100%, rgba(10,70,45,.5), transparent 60%),
+    radial-gradient(1200px 700px at 50% -10%, rgba(124,58,237,.55), transparent 60%),
+    radial-gradient(900px 600px at 100% 100%, rgba(219,39,119,.5), transparent 60%),
     var(--bg);
   background-attachment:fixed;
 }
@@ -126,17 +126,17 @@ input,textarea,select{font-family:inherit;color:var(--cream)}
   border-bottom:3px solid #1d0f05;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .top .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;cursor:pointer}
-.brand h1{font-family:'Bebas Neue';font-size:30px;letter-spacing:2px;line-height:1;
+.brand h1{font-family:'Fredoka';font-size:30px;letter-spacing:2px;line-height:1;
   background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo{width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 2px rgba(233,180,76,.6)}
+.logo{width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 2px rgba(255,181,71,.6)}
 .brand span{font-size:12px;color:#e6cfa9;opacity:.8;letter-spacing:.5px}
 .top .diamonds{display:flex;gap:28px;justify-content:center;padding-bottom:4px;opacity:.7}
 .top .diamonds i{width:6px;height:6px;background:#f3e2bd;transform:rotate(45deg);display:block}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;transition:.18s;white-space:nowrap}
-.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#c58f2a);color:#2a1a05;box-shadow:0 6px 18px rgba(233,180,76,.25),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn.gold:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(233,180,76,.35)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#f59e0b);color:#2a1a05;box-shadow:0 6px 18px rgba(255,181,71,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.gold:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,181,71,.35)}
 .btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 .btn.ghost:hover{background:rgba(255,255,255,.11)}
 .btn.danger{background:rgba(224,87,74,.12);border:1px solid rgba(224,87,74,.35);color:#ffb3aa}
@@ -148,23 +148,23 @@ input,textarea,select{font-family:inherit;color:var(--cream)}
 .tabs{display:flex;gap:6px;margin:26px 0 22px;background:rgba(0,0,0,.25);padding:5px;border-radius:14px;width:fit-content;border:1px solid var(--line)}
 .tabs button{padding:10px 20px;border-radius:10px;font-weight:600;color:var(--muted);transition:.2s}
 .tabs button.on{background:linear-gradient(180deg,var(--felt),var(--felt2));color:var(--cream);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
-.count{display:inline-block;margin-left:6px;background:rgba(233,180,76,.2);color:var(--gold2);padding:1px 8px;border-radius:20px;font-size:12px}
+.count{display:inline-block;margin-left:6px;background:rgba(255,181,71,.2);color:var(--gold2);padding:1px 8px;border-radius:20px;font-size:12px}
 
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.sec-head h2{font-family:'Bebas Neue';font-size:34px;letter-spacing:1.5px}
+.sec-head h2{font-family:'Fredoka';font-size:34px;letter-spacing:1.5px}
 .sub{color:var(--muted);font-size:14px}
 
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(6px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .tcard{position:relative;overflow:hidden;cursor:pointer;transition:.2s;padding:20px 20px 18px}
-.tcard:hover{transform:translateY(-3px);border-color:rgba(233,180,76,.45);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.tcard:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.45);box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .tcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
-  background:radial-gradient(circle,rgba(233,180,76,.14),transparent 70%)}
+  background:radial-gradient(circle,rgba(255,181,71,.14),transparent 70%)}
 .tcard h3{font-size:19px;font-weight:600;margin:10px 0 4px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.3px}
 .badge.rr{background:rgba(70,160,255,.14);color:#9cc9ff;border:1px solid rgba(70,160,255,.3)}
-.badge.ko{background:rgba(233,180,76,.14);color:var(--gold2);border:1px solid rgba(233,180,76,.35)}
+.badge.ko{background:rgba(255,181,71,.14);color:var(--gold2);border:1px solid rgba(255,181,71,.35)}
 .status{font-size:12.5px;color:var(--muted);margin-top:12px;display:flex;justify-content:space-between}
 .bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--felt),var(--gold));border-radius:6px}
@@ -172,14 +172,14 @@ input,textarea,select{font-family:inherit;color:var(--cream)}
 
 .empty-hero{text-align:center;padding:60px 20px}
 .empty-hero .bigball{display:inline-block;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 18px 20px rgba(0,0,0,.5))}
-.empty-hero h3{font-family:'Bebas Neue';font-size:36px;letter-spacing:1.5px;margin:18px 0 6px}
+.empty-hero h3{font-family:'Fredoka';font-size:36px;letter-spacing:1.5px;margin:18px 0 6px}
 .empty-hero p{color:var(--muted);margin-bottom:22px}
 @keyframes float{50%{transform:translateY(-10px) rotate(8deg)}}
 
 /* players */
 .addrow{display:flex;gap:10px;flex-wrap:wrap}
 .inp{flex:1;min-width:180px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:15px;outline:none;transition:.2s}
-.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.15)}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,181,71,.15)}
 textarea.inp{min-height:110px;resize:vertical;width:100%}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px}
 .pitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);animation:pop .3s ease}
@@ -191,9 +191,9 @@ textarea.inp{min-height:110px;resize:vertical;width:100%}
 .ball{flex-shrink:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 
 /* modal */
-.ov-bg{position:fixed;inset:0;background:rgba(2,8,5,.72);backdrop-filter:blur(5px);z-index:50;display:grid;place-items:center;padding:16px;animation:fade .2s}
-.modal{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#123f2a,#0b2b1c);border:1px solid rgba(233,180,76,.3);border-radius:22px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .25s ease}
-.modal h2{font-family:'Bebas Neue';font-size:32px;letter-spacing:1.5px;margin-bottom:14px}
+.ov-bg{position:fixed;inset:0;background:rgba(5,6,18,.72);backdrop-filter:blur(5px);z-index:50;display:grid;place-items:center;padding:16px;animation:fade .2s}
+.modal{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#17183f,#12133a);border:1px solid rgba(255,181,71,.3);border-radius:22px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .25s ease}
+.modal h2{font-family:'Fredoka';font-size:32px;letter-spacing:1.5px;margin-bottom:14px}
 .modal label{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:16px 0 7px;text-transform:uppercase;letter-spacing:.8px}
 .modal .inp{width:100%}
 .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
@@ -203,7 +203,7 @@ textarea.inp{min-height:110px;resize:vertical;width:100%}
 .fmtc{padding:14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.12);background:rgba(0,0,0,.2);cursor:pointer;transition:.2s}
 .fmtc b{display:block;font-size:16px;margin:6px 0 2px}
 .fmtc small{color:var(--muted);font-size:12.5px}
-.fmtc.on{border-color:var(--gold);background:rgba(233,180,76,.1);box-shadow:0 0 0 3px rgba(233,180,76,.12)}
+.fmtc.on{border-color:var(--gold);background:rgba(255,181,71,.1);box-shadow:0 0 0 3px rgba(255,181,71,.12)}
 .fmtc .ic{font-size:22px}
 .opts{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .opt{display:flex;align-items:center;gap:8px;font-size:14px;background:rgba(0,0,0,.2);padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
@@ -211,76 +211,76 @@ textarea.inp{min-height:110px;resize:vertical;width:100%}
 .opt input[type=checkbox]{accent-color:var(--gold);width:17px;height:17px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;max-height:230px;overflow:auto;padding:2px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:30px;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.1);font-size:14px;cursor:pointer;transition:.15s;user-select:none}
-.chip.on{border-color:var(--gold);background:rgba(233,180,76,.14)}
+.chip.on{border-color:var(--gold);background:rgba(255,181,71,.14)}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
 
 /* tournament page */
 .thead{display:flex;align-items:center;gap:14px;margin:24px 0 18px;flex-wrap:wrap}
-.thead h2{font-family:'Bebas Neue';font-size:38px;letter-spacing:1.5px;line-height:1}
+.thead h2{font-family:'Fredoka';font-size:38px;letter-spacing:1.5px;line-height:1}
 .thead .sp{flex:1}
 .back{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:20px;display:grid;place-items:center}
 .back:hover{background:rgba(255,255,255,.12)}
 .champ{display:flex;align-items:center;gap:18px;padding:20px 24px;margin-bottom:20px;border-radius:20px;
-  background:linear-gradient(120deg,rgba(233,180,76,.25),rgba(233,180,76,.06) 60%);border:1px solid rgba(233,180,76,.5);
-  box-shadow:0 12px 40px rgba(233,180,76,.15);animation:rise .4s}
+  background:linear-gradient(120deg,rgba(255,181,71,.25),rgba(255,181,71,.06) 60%);border:1px solid rgba(255,181,71,.5);
+  box-shadow:0 12px 40px rgba(255,181,71,.15);animation:rise .4s}
 .champ .tro{font-size:46px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
 .champ small{color:var(--gold2);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:600}
-.champ b{display:block;font-family:'Bebas Neue';font-size:40px;letter-spacing:1.5px;line-height:1.05}
+.champ b{display:block;font-family:'Fredoka';font-size:40px;letter-spacing:1.5px;line-height:1.05}
 
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .toolbar .tip{font-size:13px;color:var(--muted);margin-left:auto}
-.pool{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:14px;border:1.5px dashed rgba(233,180,76,.3);background:rgba(0,0,0,.18);margin-bottom:16px;transition:.2s}
+.pool{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:14px;border:1.5px dashed rgba(255,181,71,.3);background:rgba(0,0,0,.18);margin-bottom:16px;transition:.2s}
 .pool .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-right:6px}
-.pool.over{border-color:var(--gold);background:rgba(233,180,76,.08)}
+.pool.over{border-color:var(--gold);background:rgba(255,181,71,.08)}
 
 /* bracket */
 .bracket-scroll{overflow:auto;padding:6px 4px 18px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(15,90,55,.35),rgba(10,63,39,.35));border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(70,55,170,.35),rgba(35,28,95,.35));border:1px solid var(--line);
   box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
 .bracket{position:relative;margin:10px 16px}
-.rlabel{position:absolute;top:0;text-align:center;font-family:'Bebas Neue';letter-spacing:1.5px;font-size:20px;color:var(--gold2)}
+.rlabel{position:absolute;top:0;text-align:center;font-family:'Fredoka';letter-spacing:1.5px;font-size:20px;color:var(--gold2)}
 .rlabel small{display:block;font-family:'Outfit';font-size:11px;color:var(--muted);letter-spacing:.5px;margin-top:-2px}
 .match{position:absolute;border-radius:14px;overflow:visible;
-  background:linear-gradient(180deg,#14452e,#0d3220);border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,#1c1e4a,#14153a);border:1px solid rgba(255,255,255,.1);
   box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.match.done{border-color:rgba(233,180,76,.35)}
-.match.final{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.15),0 10px 30px rgba(0,0,0,.45)}
-.mnum{position:absolute;left:-2px;top:-9px;font-size:10px;font-weight:700;background:#0a2a1b;border:1px solid rgba(255,255,255,.15);color:var(--muted);padding:1px 7px;border-radius:10px}
+.match.done{border-color:rgba(255,181,71,.35)}
+.match.final{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,181,71,.15),0 10px 30px rgba(0,0,0,.45)}
+.mnum{position:absolute;left:-2px;top:-9px;font-size:10px;font-weight:700;background:#17183f;border:1px solid rgba(255,255,255,.15);color:var(--muted);padding:1px 7px;border-radius:10px}
 .slot{height:39px;display:flex;align-items:center;padding:0 8px;gap:6px;position:relative;transition:.15s}
 .slot+.slot{border-top:1px solid rgba(255,255,255,.07)}
 .slot:first-of-type{border-radius:14px 14px 0 0}
 .slot:last-of-type{border-radius:0 0 14px 14px}
-.slot.win{background:linear-gradient(90deg,rgba(233,180,76,.28),rgba(233,180,76,.06))}
+.slot.win{background:linear-gradient(90deg,rgba(255,181,71,.28),rgba(255,181,71,.06))}
 .slot.win .pn{color:var(--gold2);font-weight:700}
 .slot.lose .pn{opacity:.45;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
-.slot.empty,.slot.pend,.slot.bye{font-size:12.5px;color:rgba(159,184,168,.65);font-style:italic;padding-left:12px}
-.slot.empty{color:rgba(233,180,76,.55)}
-.slot.over{background:rgba(233,180,76,.2);box-shadow:inset 0 0 0 2px var(--gold)}
+.slot.empty,.slot.pend,.slot.bye{font-size:12.5px;color:rgba(165,168,204,.65);font-style:italic;padding-left:12px}
+.slot.empty{color:rgba(255,181,71,.55)}
+.slot.over{background:rgba(255,181,71,.2);box-shadow:inset 0 0 0 2px var(--gold)}
 .pn{display:flex;align-items:center;gap:7px;flex:1;min-width:0;font-size:14px;font-weight:500;cursor:pointer;padding:4px 4px;border-radius:8px;touch-action:none;user-select:none}
 .pn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pn:hover{background:rgba(255,255,255,.06)}
 .chip[data-drag]{touch-action:none}
 .ck{color:var(--gold);font-weight:700;font-size:15px}
-.ovm{font-size:11px;color:var(--gold2);background:rgba(233,180,76,.15);border-radius:6px;padding:2px 5px;cursor:pointer}
+.ovm{font-size:11px;color:var(--gold2);background:rgba(255,181,71,.15);border-radius:6px;padding:2px 5px;cursor:pointer}
 .ovm:hover{background:rgba(224,87,74,.3);color:#fff}
 .dragging{opacity:.35}
 .dragghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);
-  background:linear-gradient(180deg,#1b5a3b,#0f3a25);border:1.5px solid var(--gold);border-radius:12px;padding:6px 12px;
+  background:linear-gradient(180deg,#2a2c6a,#1a1b48);border:1.5px solid var(--gold);border-radius:12px;padding:6px 12px;
   box-shadow:0 14px 30px rgba(0,0,0,.6);display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
 
 /* round robin */
 .rrgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
 @media(max-width:900px){.rrgrid{grid-template-columns:1fr}}
-.round h4{font-family:'Bebas Neue';font-size:22px;letter-spacing:1.3px;color:var(--gold2);margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.round h4{font-family:'Fredoka';font-size:22px;letter-spacing:1.3px;color:var(--gold2);margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
 .round h4 small{font-family:'Outfit';font-size:12px;color:var(--muted);letter-spacing:0}
 .round+.round{margin-top:20px}
 .rm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);margin-bottom:8px;transition:.2s}
-.rm.done{border-color:rgba(233,180,76,.3)}
+.rm.done{border-color:rgba(255,181,71,.3)}
 .rp{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer;min-width:0;transition:.15s;font-weight:500}
 .rp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rp:hover{background:rgba(255,255,255,.06)}
 .rp.r{flex-direction:row-reverse;text-align:right}
-.rp.win{background:rgba(233,180,76,.18);color:var(--gold2);font-weight:700}
+.rp.win{background:rgba(255,181,71,.18);color:var(--gold2);font-weight:700}
 .rp.lose{opacity:.45}
 .sc{display:flex;align-items:center;gap:5px}
 .sc input{width:38px;height:34px;text-align:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:9px;font-size:15px;font-weight:600;outline:none}
@@ -293,7 +293,7 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .st td{padding:9px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.05)}
 .st td.n{text-align:left}
 .st td.n div{display:flex;align-items:center;gap:8px;font-weight:500}
-.st tr.lead td{background:rgba(233,180,76,.1)}
+.st tr.lead td{background:rgba(255,181,71,.1)}
 .st tr.lead td.n div{color:var(--gold2);font-weight:700}
 .st td.pts{font-weight:700;font-size:16px;color:var(--gold2)}
 .pos{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;font-weight:700;font-size:13px;background:rgba(255,255,255,.06)}
@@ -306,20 +306,20 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .spin.stop{animation:bounce .6s ease}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bounce{40%{transform:scale(1.2)}}
-.roll{font-family:'Bebas Neue';font-size:34px;letter-spacing:1.5px;min-height:46px;color:var(--gold2);margin:10px 0 8px}
+.roll{font-family:'Fredoka';font-size:34px;letter-spacing:1.5px;min-height:46px;color:var(--gold2);margin:10px 0 8px}
 .pairs{display:flex;flex-direction:column;gap:8px;margin:8px 0 20px;text-align:left}
-.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(233,180,76,.2);animation:slidein .4s ease both}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,181,71,.2);animation:slidein .4s ease both}
 .pair span{display:flex;align-items:center;gap:8px;min-width:0;font-weight:500}
 .pair span em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}
 .pair span.r{flex-direction:row-reverse;text-align:right}
-.pair b{font-family:'Bebas Neue';color:var(--gold);font-size:18px;letter-spacing:1px}
+.pair b{font-family:'Fredoka';color:var(--gold);font-size:18px;letter-spacing:1px}
 .pair .fg{color:var(--muted);font-style:italic}
 @keyframes slidein{from{opacity:0;transform:translateX(-20px)}}
 
 /* v2: info, empate, edição */
-.info{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:rgba(233,180,76,.22);color:var(--gold2);font-size:10.5px;font-weight:700;font-style:normal;margin-left:4px;cursor:pointer;vertical-align:middle;font-family:Georgia,serif;text-transform:none;letter-spacing:0;user-select:none}
+.info{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:rgba(255,181,71,.22);color:var(--gold2);font-size:10.5px;font-weight:700;font-style:normal;margin-left:4px;cursor:pointer;vertical-align:middle;font-family:Georgia,serif;text-transform:none;letter-spacing:0;user-select:none}
 .info:hover{background:var(--gold);color:#2a1a05}
-#tip{position:fixed;z-index:150;max-width:250px;background:#0b2a1b;border:1px solid var(--gold);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:fade .15s;pointer-events:none;color:var(--cream)}
+#tip{position:fixed;z-index:150;max-width:250px;background:#17183f;border:1px solid var(--gold);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:fade .15s;pointer-events:none;color:var(--cream)}
 #tip b{color:var(--gold2)}
 .rm{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto}
 .rrgrid>*{min-width:0}
@@ -332,13 +332,13 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .edit:hover{background:rgba(255,255,255,.09);color:var(--cream)}
 .wbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wbtn{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.12);font-weight:600;font-size:15px;text-align:left;min-width:0;transition:.15s}
-.wbtn:hover{border-color:rgba(233,180,76,.5)}
-.wbtn.on{border-color:var(--gold);background:rgba(233,180,76,.18);color:var(--gold2)}
+.wbtn:hover{border-color:rgba(255,181,71,.5)}
+.wbtn.on{border-color:var(--gold);background:rgba(255,181,71,.18);color:var(--gold2)}
 .wbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 select.inp{cursor:pointer}
-select.inp option{background:#0b2b1c;color:var(--cream)}
+select.inp option{background:#12133a;color:var(--cream)}
 .match{cursor:pointer}
-.match:hover{border-color:rgba(233,180,76,.6)}
+.match:hover{border-color:rgba(255,181,71,.6)}
 .mnum{cursor:help}
 .tplist{display:flex;flex-wrap:wrap;gap:8px}
 .chip .x{width:22px;height:22px;font-size:16px}
@@ -390,8 +390,8 @@ details.adv summary{cursor:pointer;color:var(--muted);font-size:13px}
 .tbl{display:grid;gap:6px}
 .tbi{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);font-size:14px}
 .tbi b{color:var(--gold2);width:24px}.tbi span{flex:1}.tbi .x:disabled{opacity:.25}
-.rsum{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(233,180,76,.08);border:1px solid rgba(233,180,76,.25);font-size:13.5px;line-height:1.45}
-.rulechip{font-size:13px;padding:7px 11px;border-radius:20px;background:rgba(233,180,76,.12);border:1px solid rgba(233,180,76,.3);color:var(--gold2);cursor:help}
+.rsum{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.25);font-size:13.5px;line-height:1.45}
+.rulechip{font-size:13px;padding:7px 11px;border-radius:20px;background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.3);color:var(--gold2);cursor:help}
 .rmnote{grid-column:1/-1;font-size:12.5px;color:#cfe0ff;padding:0 6px 2px}
 .rmnote.warn2{color:#ffb3aa}
 .rm.pendt{border-color:rgba(224,87,74,.5)}
@@ -405,11 +405,97 @@ details.adv summary{cursor:pointer;color:var(--muted);font-size:13px}
   .brand h1{font-size:21px;letter-spacing:1px}.brand span{display:none}.logo{width:38px;height:38px}
 }
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:200;width:100%;height:100%}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0d3220;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;z-index:120;font-size:14px;animation:rise .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14153a;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;z-index:120;font-size:14px;animation:rise .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media(max-width:600px){
   .brand h1{font-size:24px}.thead h2{font-size:30px}.sec-head h2{font-size:28px}
   .toolbar .tip{margin-left:0;width:100%}
   .fmt{grid-template-columns:1fr}
+}
+/* ============ v5 — Amigos dos Jogos ============ */
+:root{--bg:#0a0b1e;--felt:#7c5cff;--felt2:#5b3fe0;--felt3:#4c33c9;--gold:#ffb547;--gold2:#ffd889;--cream:#f4f3ff;--muted:#a5a8cc;
+  --line:rgba(150,140,255,.2);--card:rgba(255,255,255,.05);--p1:#7c3aed;--p2:#db2777;--p3:#f97316}
+body{background:
+  radial-gradient(900px 560px at 10% -10%,rgba(124,58,237,.38),transparent 60%),
+  radial-gradient(800px 520px at 100% 0%,rgba(219,39,119,.22),transparent 60%),
+  radial-gradient(900px 700px at 50% 120%,rgba(249,115,22,.14),transparent 60%),var(--bg);background-attachment:fixed}
+body::before{opacity:.035}
+.top{background:rgba(10,11,30,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.top .diamonds{display:block;height:3px;padding:0;opacity:1;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3))}
+.top .diamonds i{display:none}
+.brand h1{font-family:'Fredoka',sans-serif;font-weight:700;letter-spacing:.2px;font-size:27px;background:linear-gradient(90deg,#fff 30%,#ffd889);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand span{color:var(--muted);opacity:1}
+.logo{background:none;border-radius:13px;box-shadow:0 6px 18px rgba(124,58,237,.5)}
+.sec-head h2,.thead h2,.modal h2,.empty-hero h3,.champ b,.round h4,.rlabel,.roll,.wh,.hero h2{font-family:'Fredoka',sans-serif;letter-spacing:.2px;font-weight:600}
+.rlabel{font-size:18px}
+.btn.gold{background:linear-gradient(135deg,var(--p2),var(--p3));color:#fff;box-shadow:0 8px 22px rgba(219,39,119,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.gold:hover{box-shadow:0 12px 28px rgba(219,39,119,.45)}
+.tabs{background:rgba(255,255,255,.04)}
+.tabs button.on{background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 6px 18px rgba(124,58,237,.35)}
+.count{background:rgba(255,255,255,.14);color:#fff}
+.card{border-color:rgba(255,255,255,.08);border-radius:20px}
+.modal{background:linear-gradient(180deg,#191a42,#10112e);border-color:rgba(150,140,255,.3)}
+.modal.wide{max-width:640px}
+.match{background:linear-gradient(180deg,#1d1f4d,#15163c)}
+.bracket-scroll{background:linear-gradient(180deg,rgba(70,55,170,.22),rgba(35,28,95,.22))}
+.badge.rr{background:rgba(56,189,248,.14);color:#a5e3ff;border-color:rgba(56,189,248,.35)}
+.badge.ko{background:rgba(255,181,71,.14);color:var(--gold2);border-color:rgba(255,181,71,.35)}
+.badge.wins{background:rgba(236,72,153,.15);color:#ffb4d9;border:1px solid rgba(236,72,153,.4)}
+.bar i{background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3))}
+.tcard{border-top:3px solid var(--c1,var(--p1))}
+.tch{display:flex;align-items:center;gap:12px}
+.tch .badge{margin-top:3px}
+.gname{display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.thead .gico{flex-shrink:0}
+.gico{display:inline-grid;place-items:center;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);vertical-align:middle}
+.av{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;flex-shrink:0;letter-spacing:.3px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.3)}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.hero h2{font-size:30px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ggrid.in{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.gcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 14px;border-radius:18px;background:var(--card);border:1px solid rgba(255,255,255,.08);transition:.2s;text-align:center;position:relative;overflow:hidden}
+.gcard::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:90%;background:radial-gradient(closest-side,var(--c1,#7c3aed),transparent);opacity:.16;transition:.2s}
+.gcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.gcard:hover::after{opacity:.3}
+.gcard b{font-family:'Fredoka',sans-serif;font-size:17px;font-weight:600}
+.gcard small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.gfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gfil .chip{padding:5px 12px 5px 6px}
+.gfil .chip:first-child{padding-left:12px}
+.steps3{display:flex;gap:6px;margin:-4px 0 16px;flex-wrap:wrap}
+.steps3 span{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:20px;background:rgba(255,255,255,.06);color:var(--muted)}
+.steps3 span.on{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}
+.steps3 span.ok{color:#b9f5cf;background:rgba(34,197,94,.14);cursor:pointer}
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mh small{font-family:'Outfit';font-size:14px;color:var(--muted);font-weight:500}
+.mlist{display:grid;gap:10px}
+.mcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.1);text-align:left;transition:.15s}
+.mcard:hover,.mcard.on{border-color:var(--p2);background:rgba(219,39,119,.1)}
+.mic{font-size:28px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07);flex-shrink:0}
+.mtx b{display:block;font-size:17px;margin-bottom:2px}.mtx small{color:var(--muted);font-size:13px;line-height:1.35}
+.mcard .go{margin-left:auto;font-size:26px;color:var(--muted)}
+.opt select{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:5px 7px;color:var(--cream);font-size:14px}
+.vs{color:var(--muted);font-weight:700;padding:0 8px}
+/* vitórias e derrotas */
+.wh{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:12px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.wgrid.dis{opacity:.45;pointer-events:none}
+.wpick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;border-radius:16px;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.1);transition:.15s;min-width:0}
+.wpick:hover{border-color:var(--p2);transform:translateY(-2px);background:rgba(219,39,119,.12)}
+.wpick:active{transform:scale(.96)}
+.wpick b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wpick small{font-size:12px;color:var(--muted)}
+.wbar{display:block;width:80%;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p2),var(--p3))}
+.hrow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(0,0,0,.2);margin-bottom:7px}
+.hn{font-size:12px;font-weight:700;color:var(--muted);min-width:30px}
+.ht{flex:1;min-width:0;font-size:14px}.ht small{display:block;color:var(--muted);font-size:12px}
+.hrow .edit{margin-left:auto}
+#print table.tally td,#print table.tally th{padding:7px 3px;text-align:center}
+#print table.tally td:first-child,#print table.tally th:first-child{text-align:left;padding-left:8px;width:160px}
+@media(max-width:600px){
+  .hero h2{font-size:24px}.ggrid{grid-template-columns:repeat(2,1fr)}.ggrid.in{grid-template-columns:repeat(2,1fr)}
+  .wgrid{grid-template-columns:repeat(2,1fr)}.brand h1{font-size:20px}
+  .thead{gap:10px}.thead .gico{width:42px!important;height:42px!important}
 }
 </style>
 </head>
@@ -454,16 +540,187 @@ function ball(n,s=26){
 }
 function pBall(id){const i=S.players.findIndex(p=>p.id===id);return (i<0?0:i)%15+1}
 function tName(t,id){return t.names[id]||'?'}
-function tBall(t,id,s){return ball(t.balls[id]||1,s)}
+function tBall(t,id,s){return GK(t)==='sinuca'?ball(t.balls[id]||1,s):avatar(tName(t,id),t.balls[id],s)}
 
-function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function toast(msg){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ============ jogos e modalidades ============ */
+const SVGI={
+  dama:`<svg viewBox="0 0 40 40" width="74%" height="74%"><ellipse cx="20" cy="27" rx="15" ry="6" fill="#111827"/><rect x="5" y="22" width="30" height="5" fill="#111827"/><ellipse cx="20" cy="22" rx="15" ry="6" fill="#4b5563"/><ellipse cx="20" cy="18" rx="15" ry="6" fill="#7f1d1d"/><rect x="5" y="13" width="30" height="5" fill="#7f1d1d"/><ellipse cx="20" cy="13" rx="15" ry="6" fill="#f87171"/><ellipse cx="20" cy="13" rx="9" ry="3.4" fill="none" stroke="#fee2e2" stroke-width="1.4"/></svg>`,
+  uno:`<svg viewBox="0 0 40 40" width="78%" height="78%"><g transform="rotate(-18 20 30)"><rect x="8" y="6" width="16" height="24" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1.6"/></g><g transform="rotate(0 20 30)"><rect x="12" y="5" width="16" height="24" rx="3" fill="#16a34a" stroke="#fff" stroke-width="1.6"/></g><g transform="rotate(18 20 30)"><rect x="16" y="6" width="16" height="24" rx="3" fill="#facc15" stroke="#fff" stroke-width="1.6"/><ellipse cx="24" cy="18" rx="4.6" ry="7.5" fill="#fff" transform="rotate(25 24 18)"/></g></svg>`,
+  truco:`<svg viewBox="0 0 40 40" width="78%" height="78%"><g transform="rotate(-12 20 30)"><rect x="7" y="7" width="16" height="23" rx="3" fill="#fff"/><text x="15" y="23" text-anchor="middle" font-size="13" font-family="Arial" fill="#111">♣</text></g><g transform="rotate(12 20 30)"><rect x="17" y="7" width="16" height="23" rx="3" fill="#fff"/><text x="25" y="23" text-anchor="middle" font-size="13" font-family="Arial" fill="#dc2626">♥</text></g></svg>`
+};
+const GAMES={
+  futebol:{name:'Futebol',ic:'⚽',c:['#22c55e','#15803d'],who:'Times',one:'time',unit:['gol','gols'],won:'marcados',ab:['GP','GC','SG'],modes:['rr','ko'],
+    rules:{useScore:true,scoreMode:'free',frames:0,allowDraw:true,pw:3,pd:1,pl:0}},
+  volei:{name:'Vôlei',ic:'🏐',c:['#fbbf24','#c2410c'],who:'Times',one:'time',unit:['set','sets'],won:'vencidos',ab:['SV','SC','SS'],modes:['rr','ko'],
+    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0}},
+  futevolei:{name:'Futevôlei',ic:'🏖️',c:['#22d3ee','#0e7490'],who:'Duplas',one:'dupla',unit:['set','sets'],won:'vencidos',ab:['SV','SC','SS'],modes:['rr','ko'],
+    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0}},
+  truco:{name:'Truco',ic:'',c:['#a855f7','#6b21a8'],who:'Duplas',one:'dupla',unit:['queda','quedas'],won:'ganhas',ab:['QV','QC','SQ'],modes:['rr','ko','wins'],
+    rules:{useScore:true,scoreMode:'bestof',frames:3,allowDraw:false,pw:3,pd:0,pl:0,goal:0}},
+  uno:{name:'Uno',ic:'',c:['#ef4444','#b91c1c'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['wins','rr','ko'],
+    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:false,pw:3,pd:0,pl:0,goal:0}},
+  xadrez:{name:'Xadrez',ic:'♟️',c:['#94a3b8','#334155'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['rr','ko'],
+    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:true,pw:1,pd:0.5,pl:0}},
+  dama:{name:'Dama',ic:'',c:['#f43f5e','#881337'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['rr','ko'],
+    rules:{useScore:false,scoreMode:'free',frames:0,allowDraw:true,pw:3,pd:1,pl:0}},
+  sinuca:{name:'Sinuca',ic:'🎱',c:['#10b981','#065f46'],who:'Jogadores',one:'jogador',unit:['partida','partidas'],won:'ganhas',ab:['PP','PC','SP'],modes:['rr','ko'],
+    rules:{useScore:true,scoreMode:'total',frames:6,allowDraw:true,pw:3,pd:1,pl:0}}
+};
+const MODES={
+  rr:{name:'Pontos corridos',ic:'🔁',d:'Todos jogam contra todos. Vitória, empate e derrota valem pontos e a tabela mostra quem lidera.'},
+  ko:{name:'Mata-mata',ic:'⚔️',d:'Quem perde está fora. Chave com sorteio, até sobrar o campeão.'},
+  wins:{name:'Vitórias e derrotas',ic:'🏅',d:'Todos jogam juntos em cada partida. Você marca quem ganhou: quem tiver mais vitórias é o campeão.'}
+};
+const GK=o=>(o&&o.game&&GAMES[o.game])?o.game:'sinuca';
+const GM=o=>GAMES[GK(o)];
+const uPl=o=>GM(o).unit[1];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fmtN=n=>String(Math.round((+n||0)*100)/100).replace('.',',');
+function gIcon(g,s=44){
+  const x=GAMES[g]||GAMES.sinuca;
+  const inner=SVGI[g]||`<span style="font-size:${Math.round(s*.56)}px;line-height:1">${x.ic}</span>`;
+  return `<span class="gico" style="width:${s}px;height:${s}px;border-radius:${Math.round(s*.3)}px;background:linear-gradient(135deg,${x.c[0]},${x.c[1]})">${inner}</span>`;
+}
+const AC=['#7c3aed','#db2777','#f97316','#0ea5e9','#10b981','#eab308','#ef4444','#6366f1','#14b8a6','#a855f7','#84cc16','#f43f5e'];
+function avatar(name,n,s=26){
+  const ini=String(name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+  return `<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.max(9,Math.round(s*.4))}px;background:${AC[((n||1)-1)%AC.length]}">${esc(ini)}</span>`;
+}
+
+/* ============ modo vitórias e derrotas ============ */
+function cmpW(a,b){return b.V-a.V||a.D-b.D}
+function standingsW(t){
+  const st={};t.playerIds.forEach(id=>st[id]={id,V:0,D:0,J:0});
+  (t.games||[]).forEach(g=>(g.players||t.playerIds).forEach(id=>{const s=st[id];if(!s)return;s.J++;if(g.w===id)s.V++;else s.D++}));
+  return Object.values(st).map(s=>(s.AP=s.J?Math.round(s.V/s.J*100):0,s)).sort((a,b)=>cmpW(a,b)||tName(t,a.id).localeCompare(tName(t,b.id)));
+}
+function winStatus(t){
+  const g=t.games||[],gl=+t.goal||0;let ch=null,tie=false,byGoal=false;
+  if(gl){const c={};for(const x of g){if(!isP(x.w))continue;c[x.w]=(c[x.w]||0)+1;if(c[x.w]>=gl){ch=x.w;byGoal=true;break}}}
+  if(!ch&&t.closed){const s=standingsW(t);if(s[1]&&cmpW(s[0],s[1])===0)tie=true;else if(s[0]&&s[0].V>0)ch=s[0].id}
+  return{tot:g.length,done:g.length,ch,tie,byGoal};
+}
+const presentOf=t=>{const p=(t.present||[]).filter(id=>t.playerIds.includes(id));return p.length>=2?p:t.playerIds};
+function renderWins(t){
+  const s=standingsW(t),g=t.games||[],pres=presentOf(t),gl=+t.goal||0,ws=winStatus(t);
+  const vOf=id=>(s.find(x=>x.id===id)||{}).V||0;
+  const btns=pres.map(id=>`<button class="wpick" onclick="addWin('${id}')">${tBall(t,id,46)}<b>${esc(tName(t,id))}</b><small>${vOf(id)} vitória${vOf(id)===1?'':'s'}${gl?` de ${gl}`:''}</small>${gl?`<i class="wbar"><i style="width:${Math.min(100,vOf(id)/gl*100)}%"></i></i>`:''}</button>`).join('');
+  const chips=t.playerIds.map(id=>`<span class="chip ${pres.includes(id)?'on':''}" onclick="togPres('${id}')">${tBall(t,id,20)}${esc(tName(t,id))}</span>`).join('');
+  const rows=s.map((x,i)=>`<tr class="${i===0&&x.V?'lead':''}"><td><span class="pos">${i+1}</span></td>
+    <td class="n"><div>${tBall(t,x.id,22)}${esc(tName(t,x.id))}</div></td><td class="pts">${x.V}</td><td>${x.D}</td><td>${x.J}</td><td>${x.AP}%</td></tr>`).join('');
+  const hist=g.slice().reverse().map((x,k)=>{const n=g.length-k,d=new Date(x.at||Date.now());
+    return `<div class="hrow"><span class="hn">#${n}</span>${tBall(t,x.w,26)}<div class="ht"><b>${esc(tName(t,x.w))}</b> venceu<small>${(x.players||t.playerIds).length} jogando · ${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="edit" title="Editar partida" onclick="openWinGame('${x.id}')">✎</button></div>`}).join('');
+  return `<div class="toolbar">
+    <span class="rulechip" data-tip="${esc(ruleSummary(t,'wins'))}">📋 ${gl?`Meta: ${gl} vitórias`:'Sem meta de vitórias'}</span>
+    ${ws.byGoal?'':`<button class="btn ghost sm" onclick="toggleClose()">${t.closed?'🔓 Reabrir campeonato':'🏁 Encerrar campeonato'}</button>`}
+    <span class="tip">👆 Toque em quem ganhou a partida · ✎ corrige · ↩ Desfazer apaga a última</span></div>
+  <div class="rrgrid"><div>
+    <div class="card wbox"><h4 class="wh">${gIcon(GK(t),34)} Partida nº ${g.length+1} — quem ganhou?</h4>
+      ${t.closed&&!ws.byGoal?'<p class="sub" style="margin-bottom:10px">🏁 Campeonato encerrado. Reabra para registrar mais partidas.</p>':''}
+      <div class="wgrid ${t.closed&&!ws.byGoal?'dis':''}">${btns}</div>
+      <details class="adv" ${view.presOpen?'open':''} ontoggle="view.presOpen=this.open"><summary>Quem está jogando agora? (${pres.length} de ${t.playerIds.length})</summary>
+        <div class="pick" style="margin-top:10px">${chips}</div><p class="hint">Quem estiver desmarcado não soma derrota nas próximas partidas.</p></details>
+    </div>
+    <div class="card" style="margin-top:16px"><h4 class="wh">Histórico de partidas <small class="sub">(${g.length})</small></h4>${hist||'<p class="sub">Nenhuma partida registrada ainda.</p>'}</div>
+  </div>
+  <div class="card sticky"><h4 class="wh">Classificação</h4>
+    <div style="overflow-x:auto"><table class="st"><thead><tr><th>${th('#',t)}</th><th>${GM(t).who==='Duplas'?'Dupla':'Jogador'}</th><th>${th('V',t)}</th><th>${th('D',t)}</th><th>${th('J',t)}</th><th>${th('%',t)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="hint" style="margin-top:10px">Toque no <i class="info" style="pointer-events:none">i</i> de cada letra para ver o que significa.</p></div></div>`;
+}
+function addWin(id){
+  const t=cur();if(t.closed&&!winStatus(t).byGoal){toast('Campeonato encerrado — toque em Reabrir');return}
+  snap();t.games=t.games||[];t.games.push({id:uid(),w:id,players:[...new Set([...presentOf(t),id])],at:Date.now()});
+  save();render();toast(`Vitória de ${tName(t,id)} ✓`);
+}
+function togPres(id){
+  const t=cur();let p=[...presentOf(t)];p=p.includes(id)?p.filter(x=>x!==id):[...p,id];
+  if(p.length<2){toast('Precisa de pelo menos 2 jogando');return}
+  snap();t.present=p;view.presOpen=true;save();render();
+}
+function toggleClose(){const t=cur();snap();t.closed=!t.closed;save();render()}
+let WG=null;
+function openWinGame(gid){const t=cur(),g=t.games.find(x=>x.id===gid);if(!g)return;WG={id:gid,w:g.w,players:new Set(g.players||t.playerIds)};drawWG()}
+function drawWG(){
+  const t=cur(),n=t.games.findIndex(x=>x.id===WG.id)+1;
+  openModal(`<h2>Partida nº ${n}</h2>
+    <label>Quem ganhou?</label><select class="inp" onchange="WG.w=this.value;WG.players.add(this.value);drawWG()">${t.playerIds.map(id=>`<option value="${id}" ${id===WG.w?'selected':''}>${esc(tName(t,id))}</option>`).join('')}</select>
+    <label>Quem jogou essa partida</label>
+    <div class="pick">${t.playerIds.map(id=>`<span class="chip ${WG.players.has(id)?'on':''}" onclick="WG.players.has('${id}')?WG.players.delete('${id}'):WG.players.add('${id}');drawWG()">${tBall(t,id,20)}${esc(tName(t,id))}</span>`).join('')}</div>
+    <p class="hint">Quem jogou e não ganhou soma uma derrota.</p>
+    <div class="actions"><button class="btn danger" style="margin-right:auto" onclick="delWinGame()">Excluir partida</button>
+    <button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn gold" onclick="saveWG()">Salvar</button></div>`);
+}
+function saveWG(){const t=cur();WG.players.add(WG.w);if(WG.players.size<2){toast('Marque pelo menos 2 jogadores');return}
+  snap();const g=t.games.find(x=>x.id===WG.id);g.w=WG.w;g.players=[...WG.players];save();closeModal();render()}
+function delWinGame(){const t=cur();snap();t.games=t.games.filter(x=>x.id!==WG.id);save();closeModal();render();toast('Partida excluída — ↩ Desfazer traz de volta')}
+function printWins(t,blank){
+  const N=id=>esc(tName(t,id));let h=`<p class="note">${ruleSummary(t,'wins').replace(/<[^>]+>/g,'')}</p>`;
+  if(blank){const cols=15;
+    h+=`<h2>Marcação de vitórias</h2><p class="note">Em cada partida, marque um X na linha de quem ganhou. No fim, some as vitórias.</p>
+    <table class="tally"><tr><th>${GM(t).who==='Duplas'?'Dupla':'Jogador'}</th>${Array.from({length:cols},(_,i)=>`<th>${i+1}</th>`).join('')}<th>Total</th></tr>
+    ${t.playerIds.map(id=>`<tr><td>${N(id)}</td>${'<td></td>'.repeat(cols)}<td></td></tr>`).join('')}</table>`;
+  }else{
+    const s=standingsW(t),g=t.games||[];
+    h+=`<h2>Classificação</h2><table><tr><th>#</th><th>Jogador</th><th>V</th><th>D</th><th>J</th><th>%</th></tr>${s.map((x,i)=>`<tr><td>${i+1}</td><td>${N(x.id)}</td><td class="w">${x.V}</td><td>${x.D}</td><td>${x.J}</td><td>${x.AP}%</td></tr>`).join('')}</table>
+      <p class="note">V = Vitórias · D = Derrotas · J = Partidas jogadas · % = Aproveitamento</p>`;
+    if(g.length)h+=`<h2>Partidas (${g.length})</h2><table><tr><th style="width:40px">Nº</th><th>Vencedor</th><th>Jogaram</th></tr>${g.map((x,i)=>`<tr><td>${i+1}</td><td class="w">${N(x.w)}</td><td>${(x.players||t.playerIds).map(N).join(', ')}</td></tr>`).join('')}</table>`;
+  }
+  return h;
+}
+
+/* ============ novo campeonato (assistente) ============ */
+function openNew(g){
+  NT={step:g?2:1,game:null,fmt:null,name:'',sel:new Set(S.players.map(p=>p.id)),dbl:false,full:true,tb:[...TB_DEF]};
+  if(g)applyGame(g);
+  drawNew();
+}
+function applyGame(g){
+  const x=GAMES[g];NT.game=g;Object.assign(NT,JSON.parse(JSON.stringify(x.rules)));NT.tb=[...TB_DEF];
+  NT.name=`Campeonato de ${x.name}`;if(!x.modes.includes(NT.fmt))NT.fmt=null;
+}
+function pickGame(g){applyGame(g);NT.step=2;drawNew()}
+function pickMode(m){NT.fmt=m;NT.step=3;drawNew()}
+function drawNew(){
+  ruleCtx='new';
+  const steps=`<div class="steps3">${['Jogo','Modalidade','Detalhes'].map((s,i)=>`<span class="${NT.step===i+1?'on':NT.step>i+1?'ok':''}" ${NT.step>i+1?`onclick="NT.step=${i+1};drawNew()"`:''}>${NT.step>i+1?'✓':i+1} · ${s}</span>`).join('')}</div>`;
+  if(NT.step===1){
+    openModal(`<h2>Novo campeonato</h2>${steps}<p class="sub" style="margin-bottom:12px">Qual jogo vai ser?</p>
+      <div class="ggrid in">${Object.entries(GAMES).map(([k,g])=>`<button class="gcard" onclick="pickGame('${k}')">${gIcon(k,52)}<b>${g.name}</b></button>`).join('')}</div>
+      <div class="actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`,'wide');return;
+  }
+  const x=GAMES[NT.game];
+  if(NT.step===2){
+    openModal(`<h2 class="mh">${gIcon(NT.game,42)} ${x.name}</h2>${steps}<p class="sub" style="margin-bottom:12px">Escolha a modalidade:</p>
+      <div class="mlist">${x.modes.map(m=>`<button class="mcard ${NT.fmt===m?'on':''}" onclick="pickMode('${m}')"><span class="mic">${MODES[m].ic}</span><span class="mtx"><b>${MODES[m].name}</b><small>${MODES[m].d}</small></span><span class="go">›</span></button>`).join('')}</div>
+      <div class="actions"><button class="btn ghost" onclick="NT.step=1;drawNew()">← Voltar</button></div>`,'wide');return;
+  }
+  const chips=S.players.map((p,i)=>`<div class="chip ${NT.sel.has(p.id)?'on':''}" onclick="togSel('${p.id}')">${NT.game==='sinuca'?ball(i%15+1,24):avatar(p.name,i%15+1,24)}${esc(p.name)}</div>`).join('');
+  const n=NT.sel.size;let info='';
+  if(NT.fmt==='ko'){const m=NT.full?Math.max(1,nextPow2(n)/2):Math.ceil(n/2);info=`${m} confronto(s) na 1ª fase${2*m-n>0?` · ${2*m-n} folga(s)`:''}`}
+  else if(NT.fmt==='rr'){const k=n%2?n:n-1,d=NT.dbl?2:1;info=`${n*(n-1)/2*d} jogos em ${k*d} rodada(s) · cada ${x.one} faz ${(n-1)*d} jogo(s)`}
+  else info=`${n} ${x.who.toLowerCase()} · em cada partida todos jogam juntos`;
+  openModal(`<h2 class="mh">${gIcon(NT.game,42)} ${x.name} <small>${MODES[NT.fmt].ic} ${MODES[NT.fmt].name}</small></h2>${steps}
+  <label>Nome do campeonato</label><input class="inp" id="tn" value="${esc(NT.name)}" oninput="NT.name=this.value" maxlength="60">
+  ${NT.fmt==='ko'?`<div class="opts"><label class="opt"><input type="checkbox" ${NT.full?'checked':''} onchange="NT.full=this.checked;drawNew()"> Chave completa (2, 4, 8, 16…)</label></div>`
+   :NT.fmt==='rr'?`<div class="opts"><label class="opt"><input type="checkbox" ${NT.dbl?'checked':''} onchange="NT.dbl=this.checked;drawNew()"> Ida e volta (cada confronto acontece 2 vezes)</label></div>`:''}
+  ${rulesHTML(NT,NT.fmt)}
+  <label style="display:flex;justify-content:space-between;align-items:center">${x.who} (${n})
+    <span><button class="link" onclick="NT.sel=new Set(S.players.map(p=>p.id));drawNew()">todos</button> · <button class="link" onclick="NT.sel=new Set();drawNew()">nenhum</button></span></label>
+  ${S.players.length?`<div class="pick">${chips}</div>`:`<p class="sub">Ninguém cadastrado ainda — adicione abaixo.</p>`}
+  <div class="addrow" style="margin-top:10px"><input class="inp" id="qa" placeholder="Adicionar ${x.one} (nome)" onkeydown="if(event.key==='Enter')quickAdd()"><button class="btn ghost" onclick="quickAdd()">＋</button></div>
+  <p class="hint">${n>=2?info:`Selecione pelo menos 2 ${x.who.toLowerCase()}`}</p>
+  <div class="actions"><button class="btn ghost" onclick="NT.step=2;drawNew()">← Voltar</button>
+  <button class="btn gold" ${n<2?'disabled':''} onclick="createT()">${NT.fmt==='wins'?'🏁 Criar campeonato':'🎲 Criar e sortear'}</button></div>`,'wide');
+}
 
 /* ============ navegação ============ */
 function go(p,tid){view.page=p;if(tid){view.tid=tid;view.ttab='games'}render();window.scrollTo({top:0})}
 function setTab(t){view.tab=t;render()}
 
 function render(){
-  $('#brand').innerHTML=`<img class="logo" src="icons/icon-192.png" alt=""><div><h1>AMIGOS DO BILHAR</h1><span>Campeonatos de sinuca</span></div>`;
+  $('#brand').innerHTML=`<img class="logo" src="icons/icon-192.png" alt=""><div><h1>Amigos dos Jogos</h1><span>Campeonatos de tudo que é jogo</span></div>`;
   const app=$('#app');
   if(view.page==='tour'&&cur()) app.innerHTML=renderTour(cur());
   else{view.page='home';app.innerHTML=renderHome()}
@@ -473,10 +730,11 @@ function render(){
 function renderHome(){
   const tabs=`<nav class="tabs">
     <button class="${view.tab==='camps'?'on':''}" onclick="setTab('camps')">🏆 Campeonatos<span class="count">${S.tournaments.length}</span></button>
-    <button class="${view.tab==='players'?'on':''}" onclick="setTab('players')">🎱 Jogadores<span class="count">${S.players.length}</span></button></nav>`;
+    <button class="${view.tab==='players'?'on':''}" onclick="setTab('players')">👥 Jogadores e times<span class="count">${S.players.length}</span></button></nav>`;
   return tabs+(view.tab==='camps'?renderCamps():renderPlayers());
 }
 function tStatus(t){
+  if(t.format==='wins')return winStatus(t);
   if(t.format==='ko'){
     const R=computeKO(t);let tot=0,done=0;
     R.forEach(r=>r.forEach(m=>{if(isP(m.a)&&isP(m.b)){tot++;if(m.w)done++}}));
@@ -488,32 +746,35 @@ function tStatus(t){
   return{tot:ms.length,done,ch,tie};
 }
 function renderCamps(){
-  if(!S.tournaments.length) return `<div class="card empty-hero">
-    <div class="bigball"><img src="icons/icon-192.png" alt="" style="width:130px;height:130px;border-radius:28px;background:#fff"></div><h3>Nenhum campeonato ainda</h3>
-    <p>${S.players.length<2?'Comece cadastrando os jogadores e depois crie seu primeiro campeonato.':'Crie o primeiro campeonato e faça o sorteio dos confrontos.'}</p>
-    ${S.players.length<2?`<button class="btn gold" onclick="setTab('players')">Cadastrar jogadores</button>`:`<button class="btn gold" onclick="openNew()">＋ Novo campeonato</button>`}</div>`;
-  const cards=[...S.tournaments].reverse().map(t=>{
-    const s=tStatus(t),pct=s.tot?Math.round(s.done/s.tot*100):0;
-    return `<div class="card tcard" onclick="go('tour','${t.id}')">
-      <span class="badge ${t.format}">${t.format==='ko'?'⚔️ Mata-mata':'🔁 Pontos corridos'}</span>
+  const counts={};S.tournaments.forEach(t=>counts[GK(t)]=(counts[GK(t)]||0)+1);
+  const games=`<div class="hero"><div><h2>Bora jogar? 🎉</h2><p class="sub">Escolha o jogo para criar um campeonato. Depois você escolhe a modalidade.</p></div></div>
+  <div class="ggrid">${Object.entries(GAMES).map(([k,g])=>`<button class="gcard" style="--c1:${g.c[0]}" onclick="openNew('${k}')">${gIcon(k,56)}<b>${g.name}</b><small>${counts[k]?`${counts[k]} campeonato${counts[k]>1?'s':''}`:g.modes.map(m=>MODES[m].name).join(' · ')}</small></button>`).join('')}</div>`;
+  if(!S.tournaments.length)return games+`<div class="card empty-hero" style="margin-top:22px;padding:34px 20px">
+    <h3>Nenhum campeonato ainda</h3><p>Toque em um jogo acima para começar. Os jogadores você pode cadastrar na hora.</p></div>`;
+  const gf=view.gf&&counts[view.gf]?view.gf:'all';
+  const fil=`<div class="gfil"><span class="chip ${gf==='all'?'on':''}" onclick="view.gf='all';render()">Todos (${S.tournaments.length})</span>${Object.keys(GAMES).filter(k=>counts[k]).map(k=>`<span class="chip ${gf===k?'on':''}" onclick="view.gf='${k}';render()">${gIcon(k,22)} ${GAMES[k].name} (${counts[k]})</span>`).join('')}</div>`;
+  const cards=[...S.tournaments].reverse().filter(t=>gf==='all'||GK(t)===gf).map(t=>{
+    const s=tStatus(t),pct=t.format==='wins'?(s.ch?100:Math.min(100,(+t.goal?Math.max(0,...standingsW(t).map(x=>x.V))/t.goal*100:(t.closed?100:Math.min(90,s.tot*6))))):s.tot?Math.round(s.done/s.tot*100):0;
+    return `<div class="card tcard" style="--c1:${GM(t).c[0]}" onclick="go('tour','${t.id}')">
+      <div class="tch">${gIcon(GK(t),44)}<div><span class="gname">${GM(t).name}</span><span class="badge ${t.format}">${MODES[t.format].ic} ${MODES[t.format].name}</span></div></div>
       <h3>${esc(t.name)}</h3>
-      <div class="sub">${t.playerIds.length} jogadores · ${new Date(t.createdAt).toLocaleDateString('pt-BR')}</div>
-      <div class="status">${s.ch?`<span class="champ-mini">🏆 ${esc(tName(t,s.ch))}</span>`:`<span>Em andamento</span>`}<span>${s.done}/${s.tot} jogos</span></div>
+      <div class="sub">${t.playerIds.length} ${GM(t).who.toLowerCase()} · ${new Date(t.createdAt).toLocaleDateString('pt-BR')}</div>
+      <div class="status">${s.ch?`<span class="champ-mini">🏆 ${esc(tName(t,s.ch))}</span>`:`<span>${t.closed?'Encerrado':'Em andamento'}</span>`}<span>${t.format==='wins'?`${s.tot} partida${s.tot===1?'':'s'}`:`${s.done}/${s.tot} jogos`}</span></div>
       <div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('');
-  return `<div class="sec-head"><div><h2>Seus campeonatos</h2><div class="sub">Toque em um campeonato para abrir</div></div>
-    <button class="btn gold" onclick="openNew()">＋ Novo campeonato</button></div><div class="grid">${cards}</div>`;
+  return games+`<div class="sec-head" style="margin-top:30px"><div><h2>Seus campeonatos</h2><div class="sub">Toque em um campeonato para abrir</div></div>
+    <button class="btn gold" onclick="openNew()">＋ Novo campeonato</button></div>${fil}<div class="grid">${cards}</div>`;
 }
 let bulk=false;
 function renderPlayers(){
-  const list=S.players.map((p,i)=>`<div class="pitem">${ball(i%15+1,30)}<div class="nm">${esc(p.name)}${p.phone?`<small>📞 ${esc(p.phone)}</small>`:'<small class="nophone">sem telefone</small>'}</div>
+  const list=S.players.map((p,i)=>`<div class="pitem">${avatar(p.name,i%15+1,30)}<div class="nm">${esc(p.name)}${p.phone?`<small>📞 ${esc(p.phone)}</small>`:'<small class="nophone">sem telefone</small>'}</div>
     ${p.phone?`<a class="x" title="Ligar" href="tel:${digits(p.phone)}">📞</a>`:''}
     <button class="x" title="Editar" onclick="editPlayer('${p.id}')">✎</button>
     <button class="x" title="Remover" onclick="delPlayer('${p.id}')">×</button></div>`).join('');
-  return `<div class="sec-head"><div><h2>Jogadores</h2><div class="sub">${S.players.length} cadastrado(s)</div></div></div>
+  return `<div class="sec-head"><div><h2>Jogadores e times</h2><div class="sub">${S.players.length} cadastrado(s)</div></div></div>
   <div class="card">
     ${bulk?`<textarea class="inp" id="bulkin" placeholder="Um por linha — nome e telefone separados por vírgula&#10;João, (14) 99999-0000&#10;Maria, 14 98888-1111&#10;Pedro"></textarea>
       <div class="addrow" style="margin-top:10px"><button class="btn gold" onclick="addBulk()">Adicionar todos</button><button class="btn ghost" onclick="bulk=false;render()">Cancelar</button></div>`
-    :`<div class="addrow"><input class="inp" id="pin" placeholder="Nome do jogador" maxlength="40" onkeydown="if(event.key==='Enter')$('#pph').focus()">
+    :`<div class="addrow"><input class="inp" id="pin" placeholder="Nome do jogador ou time" maxlength="40" onkeydown="if(event.key==='Enter')$('#pph').focus()">
       <input class="inp" id="pph" type="tel" placeholder="Telefone (opcional)" style="max-width:240px" onkeydown="if(event.key==='Enter')addPlayer()">
       <button class="btn gold" onclick="addPlayer()">＋ Adicionar</button></div>
       <div style="margin-top:10px"><button class="link" onclick="bulk=true;render();setTimeout(()=>$('#bulkin').focus(),0)">Adicionar vários de uma vez</button></div>`}
@@ -548,38 +809,6 @@ function askConfirm(msg,yes,label='Confirmar'){
   <div class="actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn danger" onclick="closeModal();_yes&&_yes()">${label}</button></div>`);
 }
 
-/* novo campeonato */
-function openNew(){
-  if(S.players.length<2){toast('Cadastre pelo menos 2 jogadores');setTab('players');return}
-  NT={name:'Campeonato de Sinuca',fmt:'ko',sel:new Set(S.players.map(p=>p.id)),pw:3,pd:1,pl:0,dbl:false,full:true,useScore:true,frames:6,allowDraw:true,tb:[...TB_DEF]};
-  drawNew();
-}
-function drawNew(){
-  ruleCtx='new';
-  const chips=S.players.map((p,i)=>`<div class="chip ${NT.sel.has(p.id)?'on':''}" onclick="togSel('${p.id}')">${ball(i%15+1,24)}${esc(p.name)}</div>`).join('');
-  const n=NT.sel.size;
-  let info='';
-  if(NT.fmt==='ko'){const m=NT.full?Math.max(1,nextPow2(n)/2):Math.ceil(n/2);info=`${m} confronto(s) na 1ª fase${2*m-n>0?` · ${2*m-n} folga(s)`:''}`}
-  else{const k=n%2?n:n-1,d=NT.dbl?2:1;info=`${n*(n-1)/2*d} jogos em ${k*d} rodada(s) · cada jogador faz ${(n-1)*d} jogo(s)`}
-  openModal(`<h2>Novo campeonato</h2>
-  <label>Nome</label><input class="inp" id="tn" value="${esc(NT.name)}" oninput="NT.name=this.value" maxlength="60">
-  <label>Formato</label>
-  <div class="fmt">
-    <div class="fmtc ${NT.fmt==='ko'?'on':''}" onclick="NT.fmt='ko';drawNew()"><span class="ic">⚔️</span><b>Mata-mata</b><small>Quem perde está fora. Chaves editáveis.</small></div>
-    <div class="fmtc ${NT.fmt==='rr'?'on':''}" onclick="NT.fmt='rr';drawNew()"><span class="ic">🔁</span><b>Pontos corridos</b><small>Todos jogam contra todos.</small></div>
-  </div>
-  <div class="opts">${NT.fmt==='ko'
-    ?`<label class="opt"><input type="checkbox" ${NT.full?'checked':''} onchange="NT.full=this.checked;drawNew()"> Chave completa (2, 4, 8, 16…)</label>`
-    :`<label class="opt"><input type="checkbox" ${NT.dbl?'checked':''} onchange="NT.dbl=this.checked;drawNew()"> Ida e volta (cada dupla joga 2 vezes)</label>`}</div>
-  ${rulesHTML(NT,NT.fmt)}
-  <label style="display:flex;justify-content:space-between;align-items:center">Jogadores (${n})
-    <span><button class="link" onclick="NT.sel=new Set(S.players.map(p=>p.id));drawNew()">todos</button> · <button class="link" onclick="NT.sel=new Set();drawNew()">nenhum</button></span></label>
-  <div class="pick">${chips}</div>
-  <div class="addrow" style="margin-top:10px"><input class="inp" id="qa" placeholder="Adicionar jogador rápido" onkeydown="if(event.key==='Enter')quickAdd()"><button class="btn ghost" onclick="quickAdd()">＋</button></div>
-  <p class="hint">${n>=2?info:'Selecione pelo menos 2 jogadores'}</p>
-  <div class="actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button>
-  <button class="btn gold" ${n<2?'disabled':''} onclick="createT()">🎲 Criar e sortear</button></div>`);
-}
 function togSel(id){NT.sel.has(id)?NT.sel.delete(id):NT.sel.add(id);drawNew()}
 function quickAdd(){
   const v=$('#qa').value.trim();if(!v)return;
@@ -591,14 +820,17 @@ function nextPow2(n){let p=1;while(p<n)p*=2;return p}
 function createT(){
   const ids=S.players.filter(p=>NT.sel.has(p.id)).map(p=>p.id);
   if(ids.length<2)return;
-  const t={id:uid(),name:NT.name.trim()||'Campeonato de Sinuca',format:NT.fmt,createdAt:Date.now(),playerIds:ids,
-    names:{},balls:{},pw:NT.pw,pd:NT.pd,pl:NT.pl,dbl:NT.dbl,full:NT.full,useScore:NT.useScore,frames:NT.frames,allowDraw:NT.allowDraw,tb:[...NT.tb],score:{},r0:[],win:{},over:{},matches:[],champSeen:null};
+  const t={id:uid(),name:NT.name.trim()||`Campeonato de ${GAMES[NT.game].name}`,game:NT.game,format:NT.fmt,createdAt:Date.now(),playerIds:ids,
+    names:{},balls:{},pw:NT.pw,pd:NT.pd,pl:NT.pl,dbl:NT.dbl,full:NT.full,useScore:!!NT.useScore,scoreMode:NT.scoreMode,frames:NT.frames,allowDraw:NT.allowDraw,goal:NT.goal||0,
+    tb:[...NT.tb],score:{},r0:[],win:{},over:{},matches:[],games:[],champSeen:null};
   t.phones={};ids.forEach(id=>{const p=S.players.find(p=>p.id===id);t.names[id]=p.name;t.phones[id]=p.phone||'';t.balls[id]=pBall(id)});
-  doDraw(t);S.tournaments.push(t);save();closeModal();go('tour',t.id);showDraw(t);
+  doDraw(t);S.tournaments.push(t);save();closeModal();go('tour',t.id);
+  if(t.format!=='wins')showDraw(t);else toast('Campeonato criado! Toque em quem ganhar cada partida.');
 }
 
 /* ============ sorteio ============ */
 function doDraw(t){
+  if(t.format==='wins'){t.games=t.games||[];return}
   const ids=shuffle(t.playerIds);
   t.win={};t.over={};t.champSeen=null;
   if(t.format==='ko'){
@@ -617,7 +849,7 @@ function redraw(){
 let rollTimer=null;
 function showDraw(t){
   const pairs=t.format==='ko'?t.r0.map(m=>[m[0],m[1]]):t.matches.filter(m=>m.round===0).map(m=>[m.a,m.b]);
-  openModal(`<div class="drawbox"><div class="spin" id="sball">${ball(8,72)}</div>
+  openModal(`<div class="drawbox"><div class="spin" id="sball">${gIcon(GK(t),84)}</div>
     <div class="roll" id="roll">Sorteando…</div><div class="pairs" id="pairs"></div>
     <button class="btn gold" id="drawok" style="visibility:hidden" onclick="closeModal()">Ver ${t.format==='ko'?'chaveamento':'rodadas'} →</button></div>`);
   const names=t.playerIds.map(id=>t.names[id]);let k=0;
@@ -640,18 +872,18 @@ function renderTour(t){
   const st=tStatus(t);
   setTimeout(()=>checkChamp(t,st.ch),50);
   const head=`<div class="thead"><button class="back" onclick="go('home')">←</button>
-    <div><span class="badge ${t.format}">${t.format==='ko'?'⚔️ Mata-mata':'🔁 Pontos corridos'}</span><h2 style="margin-top:6px">${esc(t.name)}</h2></div>
+    ${gIcon(GK(t),52)}<div><span class="gname">${GM(t).name}</span><span class="badge ${t.format}">${MODES[t.format].ic} ${MODES[t.format].name}</span><h2 style="margin-top:6px">${esc(t.name)}</h2></div>
     <div class="sp"></div>
     <button class="btn ghost sm" onclick="undo()" ${hist.some(h=>h.tid===t.id)?'':'disabled'}>↩ Desfazer</button>
     <button class="btn ghost sm" onclick="openEditT()">⚙️ Editar</button>
     <button class="btn ghost sm" onclick="openPrint()">🖨️ Imprimir</button>
-    <button class="btn ghost sm" onclick="redraw()">🎲 Refazer sorteio</button>
+    ${t.format==='wins'?'':'<button class="btn ghost sm" onclick="redraw()">🎲 Refazer sorteio</button>'}
     <button class="btn danger sm" onclick="delTour()">Excluir</button></div>`;
   const champ=st.ch?`<div class="champ"><div class="tro">🏆</div>${tBall(t,st.ch,54)}<div><small>Campeão</small><b>${esc(tName(t,st.ch))}</b></div></div>`
-    :st.tie?`<div class="tie">🤝 <b>Empate na liderança!</b> Todos os jogos foram disputados e os primeiros colocados estão empatados. Usem ＋ Adicionar jogo para criar um desempate.</div>`:'';
+    :st.tie?`<div class="tie">🤝 <b>Empate na liderança!</b> ${t.format==='wins'?'Os primeiros colocados estão empatados. Reabra o campeonato e joguem uma partida de desempate.':'Todos os jogos foram disputados e os primeiros colocados estão empatados. Usem ＋ Adicionar jogo para criar um desempate.'}</div>`:'';
   const tt=view.ttab||'games';
-  const tabs=`<nav class="tabs" style="margin:0 0 16px"><button class="${tt==='games'?'on':''}" onclick="view.ttab='games';render()">🎱 Jogos</button><button class="${tt==='prize'?'on':''}" onclick="view.ttab='prize';render()">🏅 Premiação</button></nav>`;
-  return head+champ+tabs+(tt==='prize'?renderPrize(t):t.format==='ko'?renderKO(t):renderRR(t));
+  const tabs=`<nav class="tabs" style="margin:0 0 16px"><button class="${tt==='games'?'on':''}" onclick="view.ttab='games';render()">${t.format==='wins'?'🃏 Partidas':'📋 Jogos'}</button><button class="${tt==='prize'?'on':''}" onclick="view.ttab='prize';render()">🏅 Premiação</button></nav>`;
+  return head+champ+tabs+(tt==='prize'?renderPrize(t):t.format==='wins'?renderWins(t):t.format==='ko'?renderKO(t):renderRR(t));
 }
 function delTour(){
   const t=cur();askConfirm(`Excluir o campeonato <b>${esc(t.name)}</b>? Isso não pode ser desfeito.`,()=>{
@@ -705,7 +937,7 @@ function renderKO(t){
   for(let r=1;r<L.length;r++)for(let i=0;i<L[r];i++){
     const x1=(r-1)*(W+G)+W,x2=r*(W+G),xm=x1+G/2,y2=TOP+C[r][i];
     [2*i,2*i+1].forEach(j=>{if(j<L[r-1]){const y1=TOP+C[r-1][j];const lit=isP(R[r-1][j].w);
-      paths+=`<path d="M${x1} ${y1} H${xm} V${y2} H${x2}" fill="none" stroke="${lit?'#e9b44c':'rgba(255,255,255,.18)'}" stroke-width="${lit?2:1.5}" stroke-linejoin="round"/>`}});
+      paths+=`<path d="M${x1} ${y1} H${xm} V${y2} H${x2}" fill="none" stroke="${lit?'#ffb547':'rgba(255,255,255,.18)'}" stroke-width="${lit?2:1.5}" stroke-linejoin="round"/>`}});
   }
   let labels='',cards='',num=0;
   R.forEach((round,r)=>{
@@ -770,7 +1002,7 @@ function openMatch(r,i){
   else if(isP(m.w))res=`<p class="sub">${esc(tName(t,m.w))} avança direto por folga. Para mudar, escolha um adversário abaixo.</p>`;
   else res=`<p class="sub">Aguardando os dois jogadores deste jogo.</p>`;
   openModal(`<h2>J${num} · ${roundName(r,R.length)}</h2>
-    ${full&&t.useScore?`<label>Placar (partidas ganhas)${+t.frames?` — de ${t.frames}`:''}</label>
+    ${full&&t.useScore?`<label>Placar (${uPl(t)})${scHint(t)}</label>
       <div class="sc big"><input inputmode="numeric" value="${(t.score&&t.score[key]&&t.score[key][0])??''}" placeholder="-" onchange="koScore(${r},${i},0,this.value)"><b>×</b><input inputmode="numeric" value="${(t.score&&t.score[key]&&t.score[key][1])??''}" placeholder="-" onchange="koScore(${r},${i},1,this.value)"></div>
       <p class="hint">${esc(tName(t,m.a))} × ${esc(tName(t,m.b))} — o vencedor é marcado sozinho pelo placar.</p>`:''}
     <label>Quem venceu?</label>${res}
@@ -782,9 +1014,9 @@ function openMatch(r,i){
 function koScore(r,i,s,v){
   const t=cur();t.score=t.score||{};const k=r+'-'+i,sc=[...(t.score[k]||['',''])];
   sc[s]=String(v).replace(/\D/g,'').slice(0,2);if(!checkScore(t,sc[0],sc[1])){openMatch(r,i);return}
-  snap();t.score[k]=sc;const m=computeKO(t)[r][i],w=scoreW(m.a,m.b,sc[0],sc[1]);
+  snap();t.score[k]=sc;const m=computeKO(t)[r][i],w=scoreW(m.a,m.b,sc[0],sc[1],t);
   if(w==='TIE'){delete t.win[k];save();render();openMatch(r,i);toast('Placar empatado — escolha abaixo quem passa (desempate)');return}
-  if(w){t.win[k]=w;save();closeModal();render();toast(`${tName(t,w)} avançou ✓ (${sc[0]} × ${sc[1]})`);return}
+  if(w&&w!=='PEND'){t.win[k]=w;save();closeModal();render();toast(`${tName(t,w)} avançou ✓ (${sc[0]} × ${sc[1]})`);return}
   save();render();openMatch(r,i);
 }
 function setWin(r,i,pid){
@@ -842,59 +1074,89 @@ function schedule(ids,dbl){
 }
 /* ============ regras do jogo (editáveis) ============ */
 const TB_DEF=['V','SP','PP','CD','D'];
-const TBN={V:'Mais vitórias',SP:'Melhor saldo de partidas',PP:'Mais partidas ganhas',CD:'Confronto direto (quem ganhou o jogo entre eles)',D:'Menos derrotas'};
+function tbName(o,k){const u=uPl(o),won=GM(o).won||'ganhas';
+  return{V:'Mais vitórias',SP:`Melhor saldo de ${u}`,PP:`Mais ${u} ${won}`,CD:'Confronto direto (quem ganhou o jogo entre eles)',D:'Menos derrotas'}[k]}
 let ruleCtx='new';
 const ruleSrc=()=>ruleCtx==='new'?NT:cur();
 const hasSc=v=>v!==undefined&&v!==null&&v!=='';
+const smode=o=>o.scoreMode||(+o.frames?'total':'free');
+const need=o=>Math.floor((+o.frames||3)/2)+1;
+function scHint(o){const f=+o.frames||0,sm=smode(o);return sm==='bestof'?` — melhor de ${f}`:sm==='total'&&f?` — de ${f}`:''}
+function chipText(o){const f=+o.frames||0,sm=smode(o),u=uPl(o);
+  if(!o.useScore)return 'Sem placar'+(o.allowDraw===false?' · sem empate':'');
+  return(sm==='bestof'?`Melhor de ${f} ${u}`:sm==='total'&&f?`${f} ${u} por jogo`:`Placar de ${u}`)+(o.allowDraw===false&&sm!=='bestof'?' · sem empate':'')}
 function ruleSummary(o,fmt){
-  const f=+o.frames||0,parts=[];
+  if(fmt==='wins'){const g=+o.goal||0;
+    return(g?`Quem chegar primeiro a <b>${g} vitórias</b> é o campeão.`:'Sem meta: quando você encerrar o campeonato, quem tiver <b>mais vitórias</b> é o campeão.')
+      +' Em cada partida todos jogam juntos: quem ganhou soma uma vitória e quem jogou e não ganhou soma uma derrota. Desempate: menos derrotas.'}
+  const f=+o.frames||0,sm=smode(o),u=uPl(o),parts=[];
   if(o.useScore){
-    parts.push(f?`Cada jogo tem <b>${f} partidas</b>. Vence quem ganhar mais partidas.`:'Placar livre: vence quem ganhar mais partidas.');
-    if(fmt==='ko')parts.push('No mata-mata não existe empate: se o placar empatar, você escolhe quem passa.');
-    else if(o.allowDraw!==false)parts.push(f&&f%2===0?`${f/2} x ${f/2} é <b>empate</b>.`:'Placar igual é <b>empate</b>.');
-    else parts.push('Empate não é permitido: placar igual fica pendente até o desempate.');
-  }else parts.push(fmt==='ko'?'Sem placar: você só marca quem venceu.':'Sem placar: você marca vitória, empate ou derrota.');
-  if(fmt==='rr')parts.push(`Pontos: vitória ${o.pw??3} · empate ${o.pd??1} · derrota ${o.pl??0}.`);
+    if(sm==='bestof')parts.push(`Melhor de <b>${f} ${u}</b>: vence quem ganhar ${need(o)} primeiro.`);
+    else if(sm==='total'&&f){parts.push(`Cada jogo tem <b>${f} ${u}</b>. Vence quem ganhar mais.`);if(fmt==='rr'&&o.allowDraw!==false&&f%2===0)parts.push(`${f/2} x ${f/2} é <b>empate</b>.`)}
+    else{parts.push(`Placar livre de ${u}: vence quem fizer mais.`);if(fmt==='rr'&&o.allowDraw!==false)parts.push('Placar igual é <b>empate</b>.')}
+    if(fmt==='ko'&&sm!=='bestof')parts.push('No mata-mata não existe empate: se empatar, você escolhe quem passa.');
+    if(fmt==='rr'&&sm!=='bestof'&&o.allowDraw===false)parts.push('Empate não é permitido: placar igual fica pendente até o desempate.');
+  }else parts.push(fmt==='ko'?'Sem placar: você só marca quem venceu.':'Sem placar: você marca '+(o.allowDraw===false?'vitória ou derrota.':'vitória, empate ou derrota.'));
+  if(fmt==='rr')parts.push(`Pontos: vitória ${fmtN(o.pw??3)} · empate ${fmtN(o.pd??1)} · derrota ${fmtN(o.pl??0)}.`);
   return parts.join(' ');
 }
 function rulesHTML(o,fmt){
-  const tb=o.tb||TB_DEF;
+  if(fmt==='wins')return `<label>Regras</label>
+    <div class="opts" style="margin-top:0"><span class="opt">Meta de vitórias <input type="number" min="0" value="${+o.goal||0}" onchange="ruleSet('goal',Math.max(0,+this.value||0))"> <small class="sub">(0 = sem meta)</small></span></div>
+    <p class="rsum">📋 ${ruleSummary(o,fmt)}</p>`;
+  const tb=o.tb||TB_DEF,sm=smode(o),u=uPl(o);
   return `<label>Regras do jogo</label>
   <div class="opts" style="margin-top:0">
-    <label class="opt"><input type="checkbox" ${o.useScore?'checked':''} onchange="ruleSet('useScore',this.checked)"> Anotar placar de partidas</label>
-    ${o.useScore?`<span class="opt">Partidas por jogo <input type="number" min="0" max="99" value="${+o.frames||0}" onchange="ruleSet('frames',Math.max(0,+this.value||0))"></span>`:''}
-    ${fmt==='rr'?`<label class="opt"><input type="checkbox" ${o.allowDraw!==false?'checked':''} onchange="ruleSet('allowDraw',this.checked)"> Permitir empate</label>`:''}
+    <label class="opt"><input type="checkbox" ${o.useScore?'checked':''} onchange="ruleSet('useScore',this.checked)"> Anotar placar (${u})</label>
+    ${o.useScore?`<span class="opt">Placar <select onchange="ruleSet('scoreMode',this.value)">
+      <option value="free" ${sm==='free'?'selected':''}>livre</option>
+      <option value="total" ${sm==='total'?'selected':''}>total fixo de</option>
+      <option value="bestof" ${sm==='bestof'?'selected':''}>melhor de</option></select>
+      ${sm!=='free'?`<input type="number" min="1" max="99" value="${+o.frames||(sm==='bestof'?3:6)}" onchange="ruleSet('frames',Math.max(1,+this.value||1))"> ${u}`:''}</span>`:''}
+    ${fmt==='rr'&&!(o.useScore&&sm==='bestof')?`<label class="opt"><input type="checkbox" ${o.allowDraw!==false?'checked':''} onchange="ruleSet('allowDraw',this.checked)"> Permitir empate</label>`:''}
   </div>
   ${fmt==='rr'?`<div class="opts">
-    <span class="opt">Vitória <input type="number" min="0" value="${o.pw??3}" onchange="ruleSet('pw',+this.value||0)"> pts</span>
-    <span class="opt">Empate <input type="number" min="0" value="${o.pd??1}" onchange="ruleSet('pd',+this.value||0)"> pts</span>
-    <span class="opt">Derrota <input type="number" min="0" value="${o.pl??0}" onchange="ruleSet('pl',+this.value||0)"> pts</span></div>
+    <span class="opt">Vitória <input type="number" min="0" step="0.5" value="${o.pw??3}" onchange="ruleSet('pw',+this.value||0)"> pts</span>
+    <span class="opt">Empate <input type="number" min="0" step="0.5" value="${o.pd??1}" onchange="ruleSet('pd',+this.value||0)"> pts</span>
+    <span class="opt">Derrota <input type="number" min="0" step="0.5" value="${o.pl??0}" onchange="ruleSet('pl',+this.value||0)"> pts</span></div>
   <label>Desempate (quando empatar em pontos)</label>
-  <div class="tbl">${tb.map((k,i)=>`<div class="tbi"><b>${i+1}º</b><span>${TBN[k]}</span>
+  <div class="tbl">${tb.map((k,i)=>`<div class="tbi"><b>${i+1}º</b><span>${tbName(o,k)}</span>
     <button class="x" title="Subir" onclick="tbMove(${i},-1)" ${i?'':'disabled'}>↑</button><button class="x" title="Descer" onclick="tbMove(${i},1)" ${i<tb.length-1?'':'disabled'}>↓</button></div>`).join('')}</div>`:''}
   <p class="rsum">📋 ${ruleSummary(o,fmt)}</p>`;
 }
 function ruleSet(k,v){
-  if(ruleCtx==='new'){NT[k]=v;drawNew();return}
-  const t=cur();snap();t[k]=v;recompute(t);save();render();openEditT();
+  if(ruleCtx==='new'){NT[k]=v;if(k==='scoreMode'&&v!=='free'&&!+NT.frames)NT.frames=v==='bestof'?3:6;drawNew();return}
+  const t=cur();snap();t[k]=v;if(k==='scoreMode'&&v!=='free'&&!+t.frames)t.frames=v==='bestof'?3:6;recompute(t);save();render();openEditT();
 }
 function tbMove(i,d){const tb=[...(ruleSrc().tb||TB_DEF)],j=i+d;if(j<0||j>=tb.length)return;[tb[i],tb[j]]=[tb[j],tb[i]];ruleSet('tb',tb)}
-function scoreW(a,b,sa,sb){if(!hasSc(sa)||!hasSc(sb))return null;sa=+sa;sb=+sb;return sa>sb?a:sb>sa?b:'TIE'}
-function rrW(t,m){const w=scoreW(m.a,m.b,m.sa,m.sb);if(w==='TIE')return t.allowDraw!==false?'DRAW':null;return w}
+function scoreRes(o,a,b,sa,sb){
+  if(!hasSc(sa)||!hasSc(sb))return null;sa=+sa;sb=+sb;
+  if(o.useScore&&smode(o)==='bestof'){const n=need(o);if(sa>=n&&sa>sb)return a;if(sb>=n&&sb>sa)return b;return 'PEND'}
+  return sa>sb?a:sb>sa?b:'TIE';
+}
+function scoreW(a,b,sa,sb,o){return scoreRes(o||cur()||{},a,b,sa,sb)}
+function rrW(t,m){const w=scoreW(m.a,m.b,m.sa,m.sb,t);if(w==='TIE')return t.allowDraw!==false?'DRAW':null;if(w==='PEND')return null;return w}
 function recompute(t){
-  if(!t.useScore)return;
+  if(!t.useScore||t.format==='wins')return;
   if(t.format==='rr')t.matches.forEach(m=>{if(hasSc(m.sa)&&hasSc(m.sb))m.w=rrW(t,m)});
   else Object.entries(t.score||{}).forEach(([k,[sa,sb]])=>{const R=computeKO(t),[r,i]=k.split('-').map(Number),m=R[r]&&R[r][i];
-    if(m&&isP(m.a)&&isP(m.b)){const w=scoreW(m.a,m.b,sa,sb);if(w&&w!=='TIE')t.win[k]=w}});
+    if(m&&isP(m.a)&&isP(m.b)){const w=scoreW(m.a,m.b,sa,sb,t);if(w&&w!=='TIE'&&w!=='PEND')t.win[k]=w}});
 }
 function checkScore(t,sa,sb){
-  const f=+t.frames||0;
-  if(f&&((hasSc(sa)&&+sa>f)||(hasSc(sb)&&+sb>f))){toast(`Máximo de ${f} partidas por jogo`);return false}
-  if(f&&hasSc(sa)&&hasSc(sb)&&+sa+ +sb>f){toast(`A soma passa de ${f} partidas`);return false}
+  const f=+t.frames||0,sm=smode(t),u=uPl(t);
+  if(!t.useScore||sm==='free'||!f)return true;
+  const A=hasSc(sa)?+sa:null,B=hasSc(sb)?+sb:null;
+  if(sm==='bestof'){const n=need(t);
+    if((A!==null&&A>n)||(B!==null&&B>n)){toast(`Melhor de ${f}: no máximo ${n} ${u} para cada um`);return false}
+    if(A===n&&B===n){toast(`Os dois não podem chegar a ${n} ${u}`);return false}
+    if(A!==null&&B!==null&&A+B>f){toast(`A soma passa de ${f} ${u}`);return false}
+    return true}
+  if((A!==null&&A>f)||(B!==null&&B>f)){toast(`Máximo de ${f} ${u} por jogo`);return false}
+  if(A!==null&&B!==null&&A+B>f){toast(`A soma passa de ${f} ${u}`);return false}
   return true;
 }
 
-/* ============ pontos corridos (v3: placar de partidas) ============ */
+/* ============ classificação ============ */
 function h2h(t,p,q){let pts=0;const pw=t.pw??3,pd=t.pd??1,pl=t.pl??0;
   t.matches.forEach(m=>{if(m.bye||!m.w)return;if(!((m.a===p&&m.b===q)||(m.a===q&&m.b===p)))return;pts+=m.w==='DRAW'?pd:m.w===p?pw:pl});return pts}
 function cmpSt(t,x,y){
@@ -918,18 +1180,28 @@ function standings(t){
   return Object.values(st).map(s=>(s.AP=s.J?Math.round(s.P/(s.J*mx)*100):0,s.SP=s.PP-s.PC,s))
     .sort((x,y)=>cmpSt(t,x,y)||tName(t,x.id).localeCompare(tName(t,y.id)));
 }
-const TIPS=t=>({
-  '#':`<b># — Posição</b><br>Ordem: pontos, depois ${(t.tb||TB_DEF).map(k=>TBN[k].toLowerCase()).join(' → ')}. Dá para mudar em ⚙️ Editar.`,
-  P:`<b>P — Pontos</b><br>Vitória = ${t.pw??3} · Empate = ${t.pd??1} · Derrota = ${t.pl??0} ponto(s).`,
-  J:'<b>J — Jogos</b><br>Quantos jogos o jogador já disputou.',
-  V:'<b>V — Vitórias</b><br>Jogos que o jogador ganhou.',
+function lab(t,k){const ab=GM(t).ab;return k==='PP'?ab[0]:k==='PC'?ab[1]:k==='SP'?ab[2]:k}
+function TIPS(t){
+  if(t.format==='wins')return{
+    '#':'<b># — Posição</b><br>Ordem: mais vitórias → menos derrotas.',
+    V:'<b>V — Vitórias</b><br>Partidas que o jogador ganhou.',
+    D:'<b>D — Derrotas</b><br>Partidas que o jogador jogou e não ganhou.',
+    J:'<b>J — Partidas jogadas</b><br>Quantas partidas o jogador participou.',
+    '%':'<b>% — Aproveitamento</b><br>Vitórias ÷ partidas jogadas.'};
+  const u=uPl(t),U=cap(u),ab=GM(t).ab,won=GM(t).won||'ganhas';
+  return{
+  '#':`<b># — Posição</b><br>Ordem: pontos, depois ${(t.tb||TB_DEF).map(k=>tbName(t,k).toLowerCase()).join(' → ')}. Dá para mudar em ⚙️ Editar.`,
+  P:`<b>P — Pontos</b><br>Vitória = ${fmtN(t.pw??3)} · Empate = ${fmtN(t.pd??1)} · Derrota = ${fmtN(t.pl??0)} ponto(s).`,
+  J:'<b>J — Jogos</b><br>Quantos jogos já disputou.',
+  V:'<b>V — Vitórias</b><br>Jogos que ganhou.',
   E:'<b>E — Empates</b><br>Jogos que terminaram empatados.',
-  D:'<b>D — Derrotas</b><br>Jogos que o jogador perdeu.',
-  PP:'<b>PP — Partidas pró</b><br>Total de partidas que o jogador ganhou, somando todos os jogos.',
-  PC:'<b>PC — Partidas contra</b><br>Total de partidas que os adversários ganharam dele.',
-  SP:'<b>SP — Saldo de partidas</b><br>Partidas pró menos partidas contra (PP − PC).',
-  '%':'<b>% — Aproveitamento</b><br>Pontos conquistados ÷ pontos que poderia ter feito nos jogos disputados.'});
-function th(k,t){return `${k}<i class="info" data-tip="${esc(TIPS(t)[k])}">i</i>`}
+  D:'<b>D — Derrotas</b><br>Jogos que perdeu.',
+  PP:`<b>${ab[0]} — ${U} pró</b><br>Total de ${u} ${won}, somando todos os jogos.`,
+  PC:`<b>${ab[1]} — ${U} contra</b><br>Total de ${u} que os adversários fizeram contra.`,
+  SP:`<b>${ab[2]} — Saldo de ${u}</b><br>${ab[0]} menos ${ab[1]}.`,
+  '%':'<b>% — Aproveitamento</b><br>Pontos conquistados ÷ pontos que poderia ter feito nos jogos disputados.'};
+}
+function th(k,t){return `${lab(t,k)}<i class="info" data-tip="${esc(TIPS(t)[k])}">i</i>`}
 function rrRounds(t){return [...new Set(t.matches.filter(m=>!m.bye).map(m=>m.round))].sort((a,b)=>a-b)}
 function stCols(t){return t.useScore?['P','J','V','E','D','PP','PC','SP','%']:['P','J','V','E','D','%']}
 function renderRR(t){
@@ -938,13 +1210,13 @@ function renderRR(t){
     const pend=t.useScore&&hasSc(m.sa)&&hasSc(m.sb)&&!m.w;
     const mid=t.useScore
       ?`<div class="sc"><input inputmode="numeric" data-sk="${m.id}-a" value="${hasSc(m.sa)?m.sa:''}" placeholder="-" onchange="rrScore('${m.id}','a',this.value)"><b>×</b><input inputmode="numeric" data-sk="${m.id}-b" value="${hasSc(m.sb)?m.sb:''}" placeholder="-" onchange="rrScore('${m.id}','b',this.value)"></div>`
-      :`<button class="drawbtn ${m.w==='DRAW'?'on':''}" onclick="rrRes('${m.id}','DRAW')">Empate</button>`;
+      :(t.allowDraw!==false?`<button class="drawbtn ${m.w==='DRAW'?'on':''}" onclick="rrRes('${m.id}','DRAW')">Empate</button>`:'<span class="vs">×</span>');
     const click=id=>t.useScore?'':`onclick="rrRes('${m.id}','${id}')"`;
     return `<div class="rm ${m.w?'done':''} ${pend?'pendt':''}">
       <div class="rp ${cls(m.a)}" ${click(m.a)}>${tBall(t,m.a,24)}<span>${esc(tName(t,m.a))}</span></div>${mid}
       <div class="rp r ${cls(m.b)}" ${click(m.b)}>${tBall(t,m.b,24)}<span>${esc(tName(t,m.b))}</span></div>
       <button class="edit" title="Editar jogo" onclick="openRRMatch('${m.id}')">✎</button>
-      ${m.w==='DRAW'&&t.useScore?'<div class="rmnote">🤝 Empate</div>':''}${pend?'<div class="rmnote warn2">⚠️ Placar empatado e empate não é permitido — use ✎ para definir o vencedor</div>':''}</div>`};
+      ${m.w==='DRAW'&&t.useScore?'<div class="rmnote">🤝 Empate</div>':''}${pend?(scoreRes(t,m.a,m.b,m.sa,m.sb)==='PEND'?`<div class="rmnote">⏳ Em andamento — vence quem chegar a ${need(t)} ${uPl(t)}</div>`:'<div class="rmnote warn2">⚠️ Placar empatado e empate não é permitido — use ✎ para definir o vencedor</div>'):''}</div>`};
   const rounds=rIdx.map((r,ri)=>{
     const rm=ms.filter(m=>m.round===r),done=rm.filter(m=>m.w).length;
     const pl=new Set(rm.flatMap(m=>[m.a,m.b])),fol=t.playerIds.filter(id=>!pl.has(id));
@@ -952,15 +1224,15 @@ function renderRR(t){
       ${fol.length?`<div class="folga">Folga: ${fol.map(id=>esc(tName(t,id))).join(', ')}</div>`:''}</div>`}).join('')
     ||'<p class="sub">Nenhum jogo ainda. Use ＋ Adicionar jogo.</p>';
   const sd=standings(t),any=ms.some(m=>m.w),cols=stCols(t);
-  const val=(s,k)=>k==='%'?s.AP+'%':k==='SP'?(s.SP>0?'+':'')+s.SP:s[k];
+  const val=(s,k)=>k==='P'?fmtN(s.P):k==='%'?s.AP+'%':k==='SP'?(s.SP>0?'+':'')+s.SP:s[k];
   const rows=sd.map((s,i)=>`<tr class="${i===0&&any?'lead':''}"><td><span class="pos">${i+1}</span></td>
     <td class="n"><div>${tBall(t,s.id,22)}${esc(tName(t,s.id))}</div></td>
     ${cols.map(k=>`<td class="${k==='P'?'pts':''}">${val(s,k)}</td>`).join('')}</tr>`).join('');
   return `<div class="toolbar"><button class="btn ghost sm" onclick="openRRMatch()">＋ Adicionar jogo</button>
-    <span class="rulechip" data-tip="${esc(ruleSummary(t,'rr'))}">📋 ${t.useScore?(f?`${f} partidas por jogo`:'Placar livre'):'Sem placar'}${t.allowDraw===false?' · sem empate':''}</span>
-    <span class="tip">${t.useScore?'✍️ Digite as partidas que cada um ganhou — o resultado sai sozinho · ✎ edita o jogo':'👆 Toque em quem venceu ou em Empate · toque de novo para desfazer · ✎ edita o jogo'}</span></div>
+    <span class="rulechip" data-tip="${esc(ruleSummary(t,'rr'))}">📋 ${chipText(t)}</span>
+    <span class="tip">${t.useScore?`✍️ Digite o placar (${uPl(t)}) — o resultado sai sozinho · ✎ edita o jogo`:'👆 Toque em quem venceu ou em Empate · toque de novo para desfazer · ✎ edita o jogo'}</span></div>
   <div class="rrgrid"><div class="card">${rounds}</div>
-  <div class="card sticky"><h4 style="font-family:'Bebas Neue';font-size:24px;letter-spacing:1.3px;margin-bottom:8px">Classificação</h4>
+  <div class="card sticky"><h4 style="font-family:'Fredoka';font-size:24px;letter-spacing:1.3px;margin-bottom:8px">Classificação</h4>
   <div style="overflow-x:auto"><table class="st"><thead><tr><th>${th('#',t)}</th><th>Jogador</th>${cols.map(k=>`<th>${th(k,t)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
   <p class="hint" style="margin-top:10px">Toque no <i class="info" style="pointer-events:none">i</i> de cada letra para ver o que significa.</p></div></div>`;
 }
@@ -984,7 +1256,7 @@ function openRRMatch(mid){
   openModal(`<h2>${m?'Editar jogo':'Novo jogo'}</h2>
     <label>Jogador 1</label><select class="inp" id="ma">${opt(a)}</select>
     <label>Jogador 2</label><select class="inp" id="mb">${opt(b)}</select>
-    ${t.useScore?`<label>Placar (partidas ganhas)${+t.frames?` — de ${t.frames}`:''}</label>
+    ${t.useScore?`<label>Placar (${uPl(t)})${scHint(t)}</label>
       <div class="sc big"><input id="msa" inputmode="numeric" value="${m&&hasSc(m.sa)?m.sa:''}" placeholder="-"><b>×</b><input id="msb" inputmode="numeric" value="${m&&hasSc(m.sb)?m.sb:''}" placeholder="-"></div>`:''}
     <label>Resultado ${t.useScore?'(se precisar definir à mão, ex.: desempate)':''}</label>
     <select class="inp" id="mw"><option value="" ${res===''?'selected':''}>${t.useScore?'Automático pelo placar':'Ainda não jogado'}</option>
@@ -1027,12 +1299,12 @@ function openEditT(){
   <label>Nome</label><input class="inp" value="${esc(t.name)}" onchange="editTF('name',this.value)">
   ${rulesHTML(t,t.format)}
   <p class="hint">Mudou as regras? A classificação é recalculada na hora com os placares já lançados.</p>
-  <label>Jogadores no campeonato (${t.playerIds.length})</label>
+  <label>${GM(t).who} no campeonato (${t.playerIds.length})</label>
   <div class="tplist">${t.playerIds.map(id=>`<span class="chip on" style="cursor:default">${tBall(t,id,22)}${esc(tName(t,id))}<button class="x" title="Tirar do campeonato" onclick="remFromT('${id}')">×</button></span>`).join('')}</div>
   <label>Adicionar jogador</label>
-  ${others.length?`<div class="pick">${others.map(p=>`<div class="chip" onclick="addToT('${p.id}')">${ball(pBall(p.id),22)}＋ ${esc(p.name)}</div>`).join('')}</div>`:''}
+  ${others.length?`<div class="pick">${others.map(p=>`<div class="chip" onclick="addToT('${p.id}')">${avatar(p.name,pBall(p.id),22)}＋ ${esc(p.name)}</div>`).join('')}</div>`:''}
   <div class="addrow" style="margin-top:10px"><input class="inp" id="qa2" placeholder="Novo jogador" onkeydown="if(event.key==='Enter')newToT()"><button class="btn ghost" onclick="newToT()">＋</button></div>
-  <p class="hint">${t.format==='rr'?'Se ainda não houver resultados, as rodadas são refeitas de forma equilibrada. Se já houver, os jogos novos entram no fim e os resultados são mantidos.':'Quem você adicionar fica em "Fora da chave": arraste para uma vaga, toque num jogo para escolher, ou use ＋ Chave.'}</p>
+  <p class="hint">${t.format==='wins'?'Quem você adicionar entra nas próximas partidas.':t.format==='rr'?'Se ainda não houver resultados, as rodadas são refeitas de forma equilibrada. Se já houver, os jogos novos entram no fim e os resultados são mantidos.':'Quem você adicionar fica em "Fora da chave": arraste para uma vaga, toque num jogo para escolher, ou use ＋ Chave.'}</p>
   <div class="actions"><button class="btn gold" onclick="closeModal()">Pronto</button></div>`);
 }
 function editTF(k,v){const t=cur();snap();t[k]=k==='name'?(v.trim()||t.name):(+v||0);save();render()}
@@ -1049,7 +1321,8 @@ function addToT(pid){
     if(!t.matches.some(m=>m.w))t.matches=schedule(shuffle(t.playerIds),t.dbl);
     else t.playerIds.filter(x=>x!==pid).forEach(op=>{placeRR(t,op,pid);if(t.dbl)placeRR(t,pid,op)});
   }
-  save();render();openEditT();toast(t.format==='ko'?`${p.name} está em "Fora da chave"`:`Jogos de ${p.name} criados`);
+  if(t.format==='wins'&&t.present&&t.present.length)t.present.push(pid);
+  save();render();openEditT();toast(t.format==='wins'?`${p.name} entrou no campeonato`:t.format==='ko'?`${p.name} está em "Fora da chave"`:`Jogos de ${p.name} criados`);
 }
 function newToT(){
   const v=$('#qa2').value.trim();if(!v)return;
@@ -1059,9 +1332,10 @@ function newToT(){
 }
 function remFromT(pid){
   const t=cur();if(t.playerIds.length<=2){toast('O campeonato precisa de pelo menos 2 jogadores');return}
-  askConfirm(`Tirar <b>${esc(tName(t,pid))}</b> deste campeonato?${t.format==='rr'?' Os jogos dele serão apagados.':''}<br><span class="sub">Dá para voltar com ↩ Desfazer.</span>`,()=>{
+  askConfirm(`Tirar <b>${esc(tName(t,pid))}</b> deste campeonato?${t.format==='rr'?' Os jogos dele serão apagados.':t.format==='wins'?' As vitórias dele serão apagadas.':''}<br><span class="sub">Dá para voltar com ↩ Desfazer.</span>`,()=>{
     snap();t.playerIds=t.playerIds.filter(x=>x!==pid);
     if(t.format==='rr'){if(!t.matches.some(m=>m.w))t.matches=schedule(shuffle(t.playerIds),t.dbl);else t.matches=t.matches.filter(m=>m.a!==pid&&m.b!==pid)}
+    else if(t.format==='wins'){t.games=(t.games||[]).filter(g=>g.w!==pid).map(g=>({...g,players:(g.players||t.playerIds.concat(pid)).filter(x=>x!==pid)}));if(t.present)t.present=t.present.filter(x=>x!==pid)}
     else{t.r0=t.r0.map(m=>m.map(x=>x===pid?null:x));
       Object.keys(t.over).forEach(k=>{if(t.over[k]===pid)delete t.over[k]});
       Object.keys(t.win).forEach(k=>{if(t.win[k]===pid)delete t.win[k]})}
@@ -1090,6 +1364,7 @@ function savePlayer(id){
 
 /* ============ premiação ============ */
 function ranking(t){
+  if(t.format==='wins')return standingsW(t).map(s=>[s.id]);
   if(t.format==='rr')return standings(t).map(s=>[s.id]);
   const R=computeKO(t),L=R.length,g=[];const f=R[L-1][0];g.push(isP(f.w)?[f.w]:[]);
   for(let r=L-1;r>=0;r--){const ids=[];R[r].forEach(m=>{if(isP(m.a)&&isP(m.b)&&isP(m.w))ids.push(m.w===m.a?m.b:m.a)});g.push(ids)}
@@ -1099,7 +1374,7 @@ function ensurePrizes(t){
   if(!t.prizes)t.prizes=(t.format==='ko'?['🥇 Campeão','🥈 Vice-campeão','🥉 3º lugar (semifinal)']:['🥇 1º lugar','🥈 2º lugar','🥉 3º lugar']).map(l=>({label:l,desc:'',done:false}));
 }
 function prizeLabel(t,i){
-  if(t.format==='rr')return `${i+1}º lugar`;
+  if(t.format!=='ko')return `${i+1}º lugar`;
   const L=koShape(t.r0.length).length;
   return i===0?'Campeão':i===1?'Vice-campeão':L-i>=0?`Eliminado na ${roundName(L-i,L).toLowerCase()}`:'Sem colocação correspondente';
 }
@@ -1138,10 +1413,11 @@ function openPrint(){
 function doPrint(mode){const t=cur();closeModal();$('#print').innerHTML=printHTML(t,mode);setTimeout(()=>window.print(),200)}
 function printHTML(t,mode){
   const N=id=>esc(tName(t,id)),B='<span class="box"></span>',blank=mode==='blank',now=new Date();
-  let h=`<h1>${esc(t.name)}</h1><div class="meta">${t.format==='ko'?'Mata-mata':'Pontos corridos'} · ${t.playerIds.length} jogadores · ${blank?'Folha para marcar resultados':'Situação em '+now.toLocaleDateString('pt-BR')+' às '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>`;
-  if(t.format==='ko'){
+  let h=`<h1>${esc(t.name)}</h1><div class="meta">${GM(t).name} · ${MODES[t.format].name} · ${t.playerIds.length} ${GM(t).who.toLowerCase()} · ${blank?'Folha para marcar resultados':'Situação em '+now.toLocaleDateString('pt-BR')+' às '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>`;
+  if(t.format==='wins')h+=printWins(t,blank);
+  else if(t.format==='ko'){
     const R=computeKO(t);
-    if(blank)h+=`<p class="note">${t.useScore?`Anote o placar (partidas ganhas${+t.frames?`, de ${t.frames}`:''}) e marque ☑ quem venceu.`:'Marque ☑ o quadrado de quem venceu.'} Nas fases seguintes, escreva o nome do vencedor do jogo indicado.</p>`;
+    if(blank)h+=`<p class="note">${t.useScore?`Anote o placar (${uPl(t)}${scHint(t)}) e marque ☑ quem venceu.`:'Marque ☑ o quadrado de quem venceu.'} Nas fases seguintes, escreva o nome do vencedor do jogo indicado.</p>`;
     R.forEach((round,r)=>{
       h+=`<h2>${roundName(r,R.length)}</h2><table><tr><th style="width:44px">Jogo</th><th>Jogador</th><th style="width:24px"></th><th>Jogador</th>${t.useScore?'<th style="width:90px">Placar</th>':''}${blank?'':'<th>Vencedor</th>'}</tr>`;
       round.forEach((m,i)=>{
@@ -1155,7 +1431,7 @@ function printHTML(t,mode){
     h+=blank?`<h2>Campeão</h2><p>🏆 <span class="line" style="min-width:260px"></span></p>`:ch?`<h2>Campeão</h2><p class="w" style="font-size:16px">🏆 ${N(ch)}</p>`:'';
   }else{
     const ms=t.matches.filter(m=>!m.bye);
-    h+=`<p class="note">${ruleSummary(t,'rr').replace(/<[^>]+>/g,'')}${blank?(t.useScore?' Anote quantas partidas cada um ganhou.':' Marque ☑ quem venceu ou "Empate".'):''}</p>`;
+    h+=`<p class="note">${ruleSummary(t,'rr').replace(/<[^>]+>/g,'')}${blank?(t.useScore?' Anote o placar de cada jogo.':' Marque ☑ quem venceu ou "Empate".'):''}</p>`;
     rrRounds(t).forEach((r,ri)=>{
       const rm=ms.filter(m=>m.round===r);
       h+=`<h2>${ri+1}ª Rodada</h2><table><tr><th>Jogador</th><th style="width:${blank?110:130}px">${t.useScore?'Placar':blank?'Empate':'Resultado'}</th><th>Jogador</th></tr>`;
@@ -1166,10 +1442,10 @@ function printHTML(t,mode){
       h+='</table>';
     });
     const sd=standings(t),cols=stCols(t).filter(k=>k!=='%');
-    h+=`<h2>Classificação</h2><table><tr><th>#</th><th>Jogador</th>${cols.map(k=>`<th>${k}</th>`).join('')}</tr>`+
+    h+=`<h2>Classificação</h2><table><tr><th>#</th><th>Jogador</th>${cols.map(k=>`<th>${lab(t,k)}</th>`).join('')}</tr>`+
       (blank?t.playerIds.map(id=>`<tr><td></td><td>${N(id)}</td>${cols.map(()=>'<td></td>').join('')}</tr>`).join('')
-      :sd.map((s,i)=>`<tr><td>${i+1}</td><td>${N(s.id)}</td>${cols.map(k=>`<td class="${k==='P'?'w':''}">${k==='SP'&&s.SP>0?'+':''}${s[k]}</td>`).join('')}</tr>`).join(''))+
-      `</table><p class="note">P = Pontos · J = Jogos · V = Vitórias · E = Empates · D = Derrotas${t.useScore?' · PP = Partidas pró · PC = Partidas contra · SP = Saldo de partidas':''} · Desempate: ${(t.tb||TB_DEF).map(k=>TBN[k].toLowerCase()).join(' → ')}</p>`;
+      :sd.map((s,i)=>`<tr><td>${i+1}</td><td>${N(s.id)}</td>${cols.map(k=>`<td class="${k==='P'?'w':''}">${k==='SP'&&s.SP>0?'+':''}${k==='P'?fmtN(s.P):s[k]}</td>`).join('')}</tr>`).join(''))+
+      `</table><p class="note">P = Pontos · J = Jogos · V = Vitórias · E = Empates · D = Derrotas${t.useScore?` · ${lab(t,'PP')} = ${cap(uPl(t))} pró · ${lab(t,'PC')} = ${cap(uPl(t))} contra · ${lab(t,'SP')} = Saldo de ${uPl(t)}`:''} · Desempate: ${(t.tb||TB_DEF).map(k=>tbName(t,k).toLowerCase()).join(' → ')}</p>`;
   }
   ensurePrizes(t);
   if(t.prizes.length){const G=ranking(t),st=tStatus(t);
@@ -1178,7 +1454,7 @@ function printHTML(t,mode){
       return `<tr><td>${esc(p.label)}</td><td>${esc(p.desc)}</td><td>${ids.length?ids.map(N).join(', '):'<span class="line"></span>'}</td><td>${ids.map(id=>esc(phoneOf(t,id))).join(', ')}</td>${blank?'':`<td>${p.done?'Sim':B}</td>`}</tr>`}).join('')+'</table>';
   }
   h+=`<h2>Jogadores</h2><table><tr><th>Jogador</th><th>Telefone</th></tr>${t.playerIds.map(id=>`<tr><td>${N(id)}</td><td>${esc(phoneOf(t,id))||'<span class="line"></span>'}</td></tr>`).join('')}</table>
-    <p class="foot">Amigos do Bilhar</p>`;
+    <p class="foot">Amigos dos Jogos</p>`;
   return h;
 }
 
@@ -1245,8 +1521,8 @@ function openBackup(){
 }
 function downloadBk(){
   const d=new Date(),p=x=>String(x).padStart(2,'0');
-  const name=`amigos-do-bilhar-backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}h${p(d.getMinutes())}.json`;
-  const data={app:'amigos-do-bilhar',version:3,exportedAt:d.toISOString(),...S};
+  const name=`amigos-dos-jogos-backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}h${p(d.getMinutes())}.json`;
+  const data={app:'amigos-dos-jogos',version:3,exportedAt:d.toISOString(),...S};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Backup baixado: '+name);
@@ -1293,7 +1569,7 @@ function applyImport(mode){
 /* ============ confete ============ */
 function confetti(){
   const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-  const cols=['#e9b44c','#f7d48a','#f4efe2','#d6332a','#1f4fbf','#1e7d3a','#f07c1b'];
+  const cols=['#ffb547','#ffd889','#f4efe2','#d6332a','#1f4fbf','#1e7d3a','#f07c1b'];
   const P=[...Array(160)].map(()=>({x:c.width/2,y:c.height/3,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,s:Math.random()*7+4,c:cols[Math.random()*cols.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.3}));
   let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);
     P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
@@ -1318,7 +1594,7 @@ async function openInstall(){
   else if(inApp)body=`<p class="warn">⚠️ Você abriu o link dentro de outro app (WhatsApp, Instagram…). Esses navegadores internos não instalam apps.</p>
     <ol class="steps"><li>Toque nos <b>⋮</b> ou em <b>…</b> no canto da tela.</li><li>Escolha <b>Abrir no navegador</b> (Chrome ou Safari).</li><li>Lá, toque em <b>📲 Instalar</b> de novo.</li></ol>`;
   else if(ios)body=`<p>No iPhone a instalação é feita pelo <b>Safari</b>:</p>
-    <ol class="steps"><li>Abra este site no <b>Safari</b>.</li><li>Toque no botão <b>Compartilhar</b> <span class="kbd">⬆︎</span> (quadrado com seta, embaixo da tela).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone do Amigos do Bilhar aparece na tela.</li></ol>`;
+    <ol class="steps"><li>Abra este site no <b>Safari</b>.</li><li>Toque no botão <b>Compartilhar</b> <span class="kbd">⬆︎</span> (quadrado com seta, embaixo da tela).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone do Amigos dos Jogos aparece na tela.</li></ol>`;
   else body=`<p>No Android / computador, pelo <b>Google Chrome</b>:</p>
     <ol class="steps"><li>Toque nos <b>⋮</b> (três pontinhos) no canto de cima.</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme em <b>Instalar</b>.</li></ol>
     <p class="hint">Se a opção não aparecer, recarregue a página uma vez e espere alguns segundos. No Samsung Internet, use o menu <b>≡</b> → <b>Adicionar página a</b> → <b>Tela inicial</b>.</p>`;
