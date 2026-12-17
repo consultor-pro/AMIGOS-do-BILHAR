@@ -440,6 +440,29 @@ details.adv summary{cursor:pointer;color:var(--muted);font-size:13px}
 .upb small{display:block;font-size:10.5px;font-weight:500;color:var(--muted)}
 .upb.z{font-size:13px;color:var(--muted)}
 .ptsb{color:var(--gold2)}
+.rrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);margin-bottom:7px}
+.rt{flex:1;min-width:0}.rt small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.rtl{color:#c9c5ff;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.rline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.rs{display:flex;align-items:center;gap:7px;min-width:0;font-size:14.5px}.rs em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs.r{justify-content:flex-end;text-align:right}
+.rs.wn{color:var(--gold2);font-weight:700}.rs.ls{opacity:.55}
+.rsc{padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.08);font-size:14px;white-space:nowrap}
+.rsc.dr{background:rgba(120,170,255,.18);color:#d6e5ff;font-size:12.5px}
+.rline1{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14.5px}.wn{color:var(--gold2)}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:18px;background:var(--card);border:1px solid rgba(255,255,255,.08);text-align:center;position:relative}
+.pod.p0{background:linear-gradient(160deg,rgba(255,181,71,.22),rgba(255,181,71,.04));border-color:rgba(255,181,71,.5)}
+.pod .pm{font-size:30px}.pod b{font-size:16px}.pod small{color:var(--muted);font-size:12.5px}
+.hgrid{grid-template-columns:1.35fr 1fr}
+.erow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);margin-bottom:7px;cursor:pointer;transition:.15s}
+.erow:hover{background:rgba(255,255,255,.07)}
+.et{flex:1;min-width:0}.et b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.et small{color:var(--muted);font-size:12px}
+.ech{text-align:right;font-size:13.5px}.ech b{color:var(--gold2)}.ech small{display:block;color:var(--muted);font-size:12px}
+.hres-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hsel{max-width:240px;flex:0 1 240px}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:600px){.podium{gap:8px}.pod{padding:12px 6px}.pod b{font-size:14px}.rs{font-size:13.5px}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:200;width:100%;height:100%}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14153a;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;z-index:120;font-size:14px;animation:rise .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media(max-width:600px){
@@ -857,6 +880,94 @@ function drawNew(){
   filterPick();const m2=document.querySelector('#modal-root .modal');if(m2&&_sc)m2.scrollTop=_sc;
 }
 
+/* ============ histórico ============ */
+const pName=(t,id)=>{const p=S.players.find(x=>x.id===id);return p?p.name:tName(t,id)};
+function tResults(t){
+  const out=[],base=t.createdAt||0;
+  if(t.format==='rr'){const rs=rrRounds(t);
+    t.matches.forEach(m=>{if(m.bye||!m.w)return;const ri=rs.indexOf(m.round);
+      out.push({t,a:m.a,b:m.b,sa:m.sa,sb:m.sb,w:m.w,real:!!m.at,at:m.at||base+ri*1000+1,label:`${ri+1}ª rodada`})});
+  }else if(t.format==='ko'){const R=computeKO(t);
+    R.forEach((round,r)=>round.forEach((m,i)=>{if(!(isP(m.a)&&isP(m.b)&&isP(m.w)))return;const sc=(t.score||{})[m.key]||[],at=(t.wat||{})[m.key];
+      out.push({t,a:m.a,b:m.b,sa:sc[0],sb:sc[1],w:m.w,real:!!at,at:at||base+r*1000+i+1,label:roundName(r,R.length)})}));
+  }else(t.games||[]).forEach((g,i)=>out.push({t,multi:true,players:g.players||t.playerIds,w:g.w,pts:g.pts,real:!!g.at,at:g.at||base+i,label:`${t.unoPts?'Rodada':'Partida'} ${i+1}`}));
+  return out;
+}
+const histTours=g=>S.tournaments.filter(t=>g==='all'||GK(t)===g);
+function gameStats(g){
+  const P={};
+  const add=(t,id)=>{if(!P[id])P[id]={id,name:pName(t,id),t0:t,ti:0,vi:0,J:0,V:0,E:0,D:0,tours:new Set()};return P[id]};
+  histTours(g).forEach(t=>{
+    t.playerIds.forEach(id=>add(t,id).tours.add(t.id));
+    const st=tStatus(t);
+    if(st.ch){add(t,st.ch).ti++;(ranking(t)[1]||[]).forEach(id=>{if(id!==st.ch)add(t,id).vi++})}
+    tResults(t).forEach(r=>{
+      if(r.multi){r.players.forEach(id=>{const s=add(t,id);s.J++;if(id===r.w)s.V++;else s.D++});return}
+      const A=add(t,r.a),B=add(t,r.b);A.J++;B.J++;
+      if(r.w==='DRAW'){A.E++;B.E++}else{(r.w===r.a?A:B).V++;(r.w===r.a?B:A).D++}
+    });
+  });
+  return Object.values(P).map(s=>(s.T=s.tours.size,s.AP=s.J?Math.round((s.V+s.E/2)/s.J*100):0,s))
+    .sort((a,b)=>b.ti-a.ti||b.vi-a.vi||b.V-a.V||b.AP-a.AP||a.name.localeCompare(b.name));
+}
+function fmtDate(r){const d=new Date(r.at);return r.real?`${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'})} ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:new Date(r.t.createdAt).toLocaleDateString('pt-BR')}
+function resRow(r,showT=true){
+  const t=r.t,N=id=>esc(tName(t,id)),top=`<small>${showT?`<a class="rtl" onclick="go('tour','${t.id}')">${esc(t.name)}</a> · `:''}${r.label} · ${fmtDate(r)}</small>`;
+  if(r.multi)return `<div class="rrow">${showT?gIcon(GK(t),30):''}<div class="rt">${top}
+    <div class="rline1">${tBall(t,r.w,22)}<b class="wn">${N(r.w)}</b> ${t.unoPts?`bateu <b class="ptsb">+${+r.pts||0} pts</b>`:'venceu'} <span class="sub">· ${r.players.length} jogando</span></div></div></div>`;
+  const sc=hasSc(r.sa)&&hasSc(r.sb),side=(id,cls)=>`<span class="rs ${cls} ${r.w===id?'wn':r.w==='DRAW'?'':'ls'}">${cls==='r'?'':tBall(t,id,22)}<em>${N(id)}</em>${cls==='r'?tBall(t,id,22):''}</span>`;
+  return `<div class="rrow">${showT?gIcon(GK(t),30):''}<div class="rt">${top}
+    <div class="rline">${side(r.a,'')}<b class="rsc ${r.w==='DRAW'?'dr':''}">${sc?`${r.sa} × ${r.sb}`:r.w==='DRAW'?'empate':'×'}</b>${side(r.b,'r')}</div></div></div>`;
+}
+function renderTRes(t){
+  const rs=tResults(t).sort((a,b)=>b.at-a.at);
+  return `<div class="card"><h4 class="wh">📜 Resultados deste campeonato <small class="sub">(${rs.length})</small></h4>
+    ${rs.length?rs.map(r=>resRow(r,false)).join(''):'<p class="sub">Nenhum resultado lançado ainda.</p>'}
+    <div style="margin-top:12px"><button class="btn ghost sm" onclick="view.hg='${GK(t)}';view.tab='hist';go('home')">📊 Histórico geral de ${GM(t).name}</button></div></div>`;
+}
+const HTIP={
+  ti:'<b>🏆 Títulos</b><br>Quantos campeonatos ganhou (só conta campeonato encerrado).',
+  vi:'<b>🥈 Vices</b><br>Quantas vezes ficou em 2º lugar.',
+  T:'<b>Camp. — Campeonatos</b><br>De quantos campeonatos participou.',
+  J:'<b>J — Jogos</b><br>Total de jogos/partidas disputados em todos os campeonatos.',
+  V:'<b>V — Vitórias</b><br>Total de vitórias em todos os campeonatos.',
+  E:'<b>E — Empates</b><br>Total de empates.',
+  D:'<b>D — Derrotas</b><br>Total de derrotas.',
+  AP:'<b>% — Aproveitamento</b><br>Vitórias (empate conta meia) ÷ jogos disputados.'};
+const hth=(k,l)=>`${l}<i class="info" data-tip="${esc(HTIP[k])}">i</i>`;
+function renderHist(){
+  const counts={};S.tournaments.forEach(t=>counts[GK(t)]=(counts[GK(t)]||0)+1);
+  const g=view.hg&&(view.hg==='all'||counts[view.hg])?view.hg:'all';
+  if(!S.tournaments.length)return `<div class="card empty-hero"><h3>Sem histórico ainda</h3><p>Quando vocês jogarem os campeonatos, os resultados e os campeões aparecem aqui.</p></div>`;
+  const chips=`<div class="gfil"><span class="chip ${g==='all'?'on':''}" onclick="view.hg='all';view.hn=40;render()">Todos os jogos</span>${Object.keys(GAMES).filter(k=>counts[k]).map(k=>`<span class="chip ${g===k?'on':''}" onclick="view.hg='${k}';view.hn=40;render()">${gIcon(k,22)} ${GAMES[k].name}</span>`).join('')}</div>`;
+  const st=gameStats(g),medal=['🥇','🥈','🥉'];
+  const pod=st.filter(s=>s.ti||s.V).slice(0,3).map((s,i)=>`<div class="pod p${i}"><span class="pm">${medal[i]}</span>${g==='sinuca'?tBall(s.t0,s.id,54):avatar(s.name,pBall(s.id),54)}<b>${esc(s.name)}</b><small>${s.ti} título${s.ti===1?'':'s'} · ${s.V} vitória${s.V===1?'':'s'}</small></div>`).join('');
+  const rows=st.map((s,i)=>`<tr class="${i===0&&(s.ti||s.V)?'lead':''}"><td><span class="pos">${i+1}</span></td><td class="n"><div>${g==='sinuca'?tBall(s.t0,s.id,22):avatar(s.name,pBall(s.id),22)}${esc(s.name)}</div></td>
+    <td class="pts">${s.ti}</td><td>${s.vi}</td><td>${s.T}</td><td>${s.J}</td><td>${s.V}</td><td>${s.E}</td><td>${s.D}</td><td>${s.AP}%</td></tr>`).join('');
+  const ended=histTours(g).map(t=>({t,s:tStatus(t)})).filter(x=>x.s.ch).sort((a,b)=>(b.t.endedAt||b.t.createdAt)-(a.t.endedAt||a.t.createdAt));
+  const endedHTML=ended.map(({t,s})=>{const v=(ranking(t)[1]||[]).filter(id=>id!==s.ch);
+    return `<div class="erow" onclick="go('tour','${t.id}')">${gIcon(GK(t),36)}<div class="et"><b>${esc(t.name)}</b><small>${MODES[t.format].name} · ${new Date(t.endedAt||t.createdAt).toLocaleDateString('pt-BR')}</small></div>
+      <div class="ech"><span>🏆 <b>${esc(tName(t,s.ch))}</b></span>${v.length?`<small>🥈 ${v.map(id=>esc(tName(t,id))).join(', ')}</small>`:''}</div></div>`}).join('');
+  const players=st.map(s=>`<option value="${s.id}" ${view.hp===s.id?'selected':''}>${esc(s.name)}</option>`).join('');
+  let res=[];histTours(g).forEach(t=>res.push(...tResults(t)));
+  if(view.hp)res=res.filter(r=>r.multi?r.players.includes(view.hp):r.a===view.hp||r.b===view.hp);
+  res.sort((a,b)=>b.at-a.at);const lim=view.hn||40;
+  return `<div class="sec-head"><div><h2>📊 Histórico</h2><div class="sub">Quem ganhou mais e como foram os jogos — fica tudo salvo aqui</div></div></div>${chips}
+  ${pod?`<div class="podium">${pod}</div>`:''}
+  <div class="rrgrid hgrid">
+    <div class="card"><h4 class="wh">🏆 Quem ganhou mais</h4>
+      <div style="overflow-x:auto"><table class="st"><thead><tr><th>#</th><th>Jogador</th><th>${hth('ti','🏆')}</th><th>${hth('vi','🥈')}</th><th>${hth('T','Camp.')}</th><th>${hth('J','J')}</th><th>${hth('V','V')}</th><th>${hth('E','E')}</th><th>${hth('D','D')}</th><th>${hth('AP','%')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="hint" style="margin-top:10px">Ordem: títulos → vices → vitórias → aproveitamento. Somando todos os campeonatos ${g==='all'?'de todos os jogos':'de '+GAMES[g].name}.</p></div>
+    <div class="card"><h4 class="wh">🏁 Campeonatos encerrados <small class="sub">(${ended.length})</small></h4>
+      ${endedHTML||'<p class="sub">Nenhum campeonato terminou ainda. Quando um terminar, o campeão aparece aqui.</p>'}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="hres-h"><h4 class="wh" style="margin:0">📜 Todos os resultados <small class="sub">(${res.length})</small></h4>
+    <select class="inp sm hsel" onchange="view.hp=this.value||null;view.hn=40;render()"><option value="">Todos os jogadores</option>${players}</select></div>
+    ${res.slice(0,lim).map(r=>resRow(r,true)).join('')||'<p class="sub">Nenhum resultado ainda.</p>'}
+    ${res.length>lim?`<div style="text-align:center;margin-top:10px"><button class="btn ghost sm" onclick="view.hn=${lim+60};render()">Ver mais (${res.length-lim})</button></div>`:''}
+  </div>`;
+}
+
 /* ============ navegação ============ */
 function go(p,tid){view.page=p;if(tid){view.tid=tid;view.ttab='games'}render();window.scrollTo({top:0})}
 function setTab(t){view.tab=t;render()}
@@ -872,8 +983,9 @@ function render(){
 function renderHome(){
   const tabs=`<nav class="tabs">
     <button class="${view.tab==='camps'?'on':''}" onclick="setTab('camps')">🏆 Campeonatos<span class="count">${S.tournaments.length}</span></button>
-    <button class="${view.tab==='players'?'on':''}" onclick="setTab('players')">👥 Jogadores e times<span class="count">${S.players.length}</span></button></nav>`;
-  return tabs+(view.tab==='camps'?renderCamps():renderPlayers());
+    <button class="${view.tab==='players'?'on':''}" onclick="setTab('players')">👥 Jogadores e times<span class="count">${S.players.length}</span></button>
+    <button class="${view.tab==='hist'?'on':''}" onclick="setTab('hist')">📊 Histórico</button></nav>`;
+  return tabs+(view.tab==='camps'?renderCamps():view.tab==='hist'?renderHist():renderPlayers());
 }
 function tStatus(t){
   if(t.format==='wins')return winStatus(t);
@@ -1045,15 +1157,15 @@ function renderTour(t){
   const champ=st.ch?`<div class="champ"><div class="tro">🏆</div>${tBall(t,st.ch,54)}<div><small>Campeão</small><b>${esc(tName(t,st.ch))}</b></div></div>`
     :st.tie?`<div class="tie">🤝 <b>Empate na liderança!</b> ${t.format==='wins'?'Os primeiros colocados estão empatados. Reabra o campeonato e joguem uma partida de desempate.':'Todos os jogos foram disputados e os primeiros colocados estão empatados. Usem ＋ Adicionar jogo para criar um desempate.'}</div>`:'';
   const tt=view.ttab||'games';
-  const tabs=`<nav class="tabs" style="margin:0 0 16px"><button class="${tt==='games'?'on':''}" onclick="view.ttab='games';render()">${t.format==='wins'?'🃏 Partidas':'📋 Jogos'}</button><button class="${tt==='prize'?'on':''}" onclick="view.ttab='prize';render()">🏅 Premiação</button></nav>`;
-  return head+champ+tabs+(tt==='prize'?renderPrize(t):t.format==='wins'?renderWins(t):t.format==='ko'?renderKO(t):renderRR(t));
+  const tabs=`<nav class="tabs" style="margin:0 0 16px"><button class="${tt==='games'?'on':''}" onclick="view.ttab='games';render()">${t.format==='wins'?'🃏 Partidas':'📋 Jogos'}</button><button class="${tt==='res'?'on':''}" onclick="view.ttab='res';render()">📜 Resultados</button><button class="${tt==='prize'?'on':''}" onclick="view.ttab='prize';render()">🏅 Premiação</button></nav>`;
+  return head+champ+tabs+(tt==='prize'?renderPrize(t):tt==='res'?renderTRes(t):t.format==='wins'?renderWins(t):t.format==='ko'?renderKO(t):renderRR(t));
 }
 function delTour(){
   const t=cur();askConfirm(`Excluir o campeonato <b>${esc(t.name)}</b>? Isso não pode ser desfeito.`,()=>{
     S.tournaments=S.tournaments.filter(x=>x.id!==t.id);save();go('home')},'Excluir');
 }
 function checkChamp(t,ch){
-  if(ch&&t.champSeen!==ch){t.champSeen=ch;save();confetti()}
+  if(ch&&t.champSeen!==ch){t.champSeen=ch;t.endedAt=Date.now();save();confetti()}
   if(!ch&&t.champSeen){t.champSeen=null;save()}
 }
 
@@ -1179,13 +1291,13 @@ function koScore(r,i,s,v){
   sc[s]=String(v).replace(/\D/g,'').slice(0,2);if(!checkScore(t,sc[0],sc[1])){openMatch(r,i);return}
   snap();t.score[k]=sc;const m=computeKO(t)[r][i],w=scoreW(m.a,m.b,sc[0],sc[1],t);
   if(w==='TIE'){delete t.win[k];save();render();openMatch(r,i);toast('Placar empatado — escolha abaixo quem passa (desempate)');return}
-  if(w&&w!=='PEND'){t.win[k]=w;save();closeModal();render();toast(`${tName(t,w)} avançou ✓ (${sc[0]} × ${sc[1]})`);return}
+  if(w&&w!=='PEND'){t.win[k]=w;(t.wat=t.wat||{})[k]=Date.now();save();closeModal();render();toast(`${tName(t,w)} avançou ✓ (${sc[0]} × ${sc[1]})`);return}
   save();render();openMatch(r,i);
 }
 function setWin(r,i,pid){
   const t=cur();snap();const k=r+'-'+i;
   if(pid===null||t.win[k]===pid){delete t.win[k];save();render();openMatch(r,i);return}
-  t.win[k]=pid;save();closeModal();render();toast(`${tName(t,pid)} avançou ✓`);
+  t.win[k]=pid;(t.wat=t.wat||{})[k]=Date.now();save();closeModal();render();toast(`${tName(t,pid)} avançou ✓`);
 }
 function setSlot(r,i,s,val){
   const t=cur();snap();if(t.score)delete t.score[r+'-'+i];
@@ -1211,7 +1323,7 @@ function dropKO(pid,src,tgt){
       delete t.win['0-'+i];if(from)delete t.win['0-'+from[0]];if(t.score){delete t.score['0-'+i];if(from)delete t.score['0-'+from[0]]}
     }else{
       const R=computeKO(t),fi=2*i+s,f=R[r-1][fi],k=`${r}-${i}-${s}`;
-      if(f&&(f.a===pid||f.b===pid)&&isP(f.a)&&isP(f.b)){t.win[(r-1)+'-'+fi]=pid;delete t.over[k]}
+      if(f&&(f.a===pid||f.b===pid)&&isP(f.a)&&isP(f.b)){t.win[(r-1)+'-'+fi]=pid;(t.wat=t.wat||{})[(r-1)+'-'+fi]=Date.now();delete t.over[k]}
       else if(f&&f.w===pid){delete t.over[k]}
       else t.over[k]=pid;
     }
@@ -1431,13 +1543,13 @@ function renderRR(t){
   <div style="overflow-x:auto"><table class="st"><thead><tr><th>${th('#',t)}</th><th>Jogador</th>${cols.map(k=>`<th>${th(k,t)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
   <p class="hint" style="margin-top:10px">Toque no <i class="info" style="pointer-events:none">i</i> de cada letra para ver o que significa.</p></div></div>`;
 }
-function rrRes(mid,v){const t=cur(),m=t.matches.find(x=>x.id===mid);snap();m.w=m.w===v?null:v;save();render()}
+function rrRes(mid,v){const t=cur(),m=t.matches.find(x=>x.id===mid);snap();m.w=m.w===v?null:v;m.at=Date.now();save();render()}
 function rrScore(mid,side,v){
   const t=cur(),m=t.matches.find(x=>x.id===mid);v=String(v).replace(/\D/g,'').slice(0,2);
   const sa=side==='a'?v:m.sa,sb=side==='b'?v:m.sb;
   if(!checkScore(t,sa,sb)){render();return}
   snap();m.sa=sa;m.sb=sb;
-  m.w=hasSc(sa)&&hasSc(sb)?rrW(t,m):null;
+  m.w=hasSc(sa)&&hasSc(sb)?rrW(t,m):null;m.at=Date.now();
   save();render();
   // vai direto para o próximo campo
   const all=[...document.querySelectorAll('[data-sk]')],i=all.findIndex(e=>e.dataset.sk===`${mid}-${side}`);
@@ -1471,6 +1583,7 @@ function saveRRMatch(mid){
   if(!m){m={id:uid(),round:r,a,b,w:null};t.matches.push(m)}
   m.a=a;m.b=b;m.round=r;
   if(t.useScore){m.sa=sa;m.sb=sb}
+  m.at=Date.now();
   if(wv==='A')m.w=a;else if(wv==='B')m.w=b;else if(wv==='DRAW')m.w='DRAW';
   else m.w=t.useScore&&hasSc(sa)&&hasSc(sb)?rrW(t,m):null;
   save();closeModal();render();
