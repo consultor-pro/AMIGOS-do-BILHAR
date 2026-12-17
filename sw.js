@@ -1,4 +1,4 @@
-const CACHE = 'amigos-jogos-v9';
+const CACHE = 'amigos-jogos-v10';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.png', './icons/apple-touch-icon.png', './icons/maskable-192.png', './icons/maskable-512.png'];
 
 self.addEventListener('install', e => {
